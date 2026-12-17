@@ -1,2 +1,5 @@
-# complementi-di-reti
-Course website of Complementi di Reti 2026/27 (built from a private repository; do not edit here)
+# Complementi di Reti 2026/27: course website
+
+Website: https://rizzogianluca.github.io/complementi-di-reti/
+
+This repository only holds the published site. It is generated from the lecturers' private course repository: do not edit it here.

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W4: OSPF · self-check · Complementi di Reti</title>
+<link rel="stylesheet" href="../assets/quiz.css"></head>
+<body><main>
+<p class="small"><a href="../">Complementi di Reti 2026/27</a> › <a href="./">Self-check quizzes</a></p>
+<h1>W4: OSPF: self-check</h1>
+<p class="sub">Dijkstra and link-state routing from Reti 1. About 10 minutes, no marks, nothing is recorded.</p>
+<p class="small">If you need to revise: Reti e Sicurezza delle Reti 2025/26 (Corso A decks), Livello di rete, Control Plane 9–30, 52, 59–60.</p>
+<form id="quiz" onsubmit="return false"></form>
+<p><button id="check" type="button">Check my answers</button> <button id="reset" class="secondary" type="button">Start again</button></p>
+<div id="result"></div>
+</main>
+<script>window.QUIZ = {"title": "W4: OSPF", "questions": [{"q": "Graph: u–v 2, u–x 1, x–v 2, x–y 1, y–w 2, v–w 3. What is u’s least cost to w, and its next hop?", "options": ["4, next hop x (u–x–y–w)", "5, next hop v (u–v–w)", "3, next hop x", "6, next hop x (u–x–v–w)"], "answer": 0, "why": "1 + 1 + 2 = 4 beats 2 + 3 = 5.", "revise": "Reti 1, Control Plane 13–28"}, {"q": "In the same graph the cost of x–y rises to 5. What is the new least cost from u to w?", "options": ["5, through v", "8, through x and y", "4, unchanged", "6, through x and v"], "answer": 0, "why": "u–x–y–w now costs 8; u–v–w costs 5; u–x–v–w costs 6.", "revise": "Reti 1, Control Plane 13–28"}, {"q": "After flooding has converged, what does each link-state router know?", "options": ["The full topology and all link costs", "Only the costs to its neighbours", "Only its neighbours’ distance vectors", "Only the routes to the backbone"], "answer": 0, "why": "Every router builds the same database, then runs Dijkstra on its own.", "revise": "Reti 1, Control Plane 13 and 59"}, {"q": "Which can suffer from count to infinity?", "options": ["Distance vector", "Link state", "Both", "Neither"], "answer": 0, "why": "Link-state routers compute from the full topology; distance-vector routers trust stale estimates.", "revise": "Reti 1, Control Plane 50–52"}, {"q": "What carries OSPF messages?", "options": ["IP directly (protocol number 89), not TCP or UDP", "TCP, port 179", "UDP, port 520", "Ethernet frames, without IP"], "answer": 0, "why": "OSPF runs straight over IP; BGP uses TCP 179 and RIP UDP 520.", "revise": "Reti 1, Control Plane 59; Data Plane 44"}, {"q": "In hierarchical OSPF, what does a router inside area 1 know about area 2?", "options": ["Only how to reach its destinations through an area border router", "Its full topology", "Nothing at all", "Only its default route"], "answer": 0, "why": "Detailed topology stays inside each area; areas exchange summaries.", "revise": "Reti 1, Control Plane 60"}]};</script>
+<script src="../assets/quiz.js"></script>
+</body></html>

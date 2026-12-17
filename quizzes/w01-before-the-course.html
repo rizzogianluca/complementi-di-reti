@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W1: before the course · self-check · Complementi di Reti</title>
+<link rel="stylesheet" href="../assets/quiz.css"></head>
+<body><main>
+<p class="small"><a href="../">Complementi di Reti 2026/27</a> › <a href="./">Self-check quizzes</a></p>
+<h1>W1: before the course: self-check</h1>
+<p class="sub">Layers, IP subnets and ARP from Reti e Sicurezza delle Reti, needed from the very first lab. About 10 minutes, no marks, nothing is recorded.</p>
+<p class="small">If you need to revise: Reti e Sicurezza delle Reti 2025/26 (Corso A decks), Introduzione alle reti 66–76; Livello di rete, Data Plane 45–51; Link Layer 32–44 (Corso B: Data Plane 4bis 58–62, 77–92, 172–208).</p>
+<form id="quiz" onsubmit="return false"></form>
+<p><button id="check" type="button">Check my answers</button> <button id="reset" class="secondary" type="button">Start again</button></p>
+<div id="result"></div>
+</main>
+<script>window.QUIZ = {"title": "W1: before the course", "questions": [{"q": "Which header carries the source and destination MAC addresses?", "options": ["The Ethernet (link-layer) frame header", "The IP header", "The TCP or UDP header", "The application message"], "answer": 0, "why": "MAC addresses identify interfaces on one link, so they live in the link-layer frame.", "revise": "Reti 1, Intro 70–76 and Link Layer 32–34"}, {"q": "What is the network address of 192.168.1.130/25?", "options": ["192.168.1.128", "192.168.1.0", "192.168.1.130", "192.168.1.255"], "answer": 0, "why": "/25 keeps the top bit of the last byte: 130 = 1000 0010, so the network is 1000 0000 = 128.", "revise": "Reti 1, Data Plane 45–51"}, {"q": "Hosts 10.0.0.5/24 and 10.0.1.5/24 are on the same switch, with no router. Can they ping each other?", "options": ["No: they are in different subnets and neither has a route to the other", "Yes: they are on the same switch", "Yes, but only after ARP", "Only if they use IPv6"], "answer": 0, "why": "Each host sends directly only to its own subnet; for anything else it needs a route through a gateway.", "revise": "Reti 1, Link Layer 39–44"}, {"q": "What does ARP resolve?", "options": ["An IP address to a MAC address, within one subnet", "A host name to an IP address", "A MAC address to a switch port", "A port number to a process"], "answer": 0, "why": "ARP finds the MAC address of a neighbour on the same link; DNS resolves names.", "revise": "Reti 1, Link Layer 35–38"}, {"q": "A host sends a datagram to a host in another subnet. Which destination MAC address does the frame carry?", "options": ["The MAC address of the default gateway", "The MAC address of the final destination", "The broadcast address ff:ff:ff:ff:ff:ff", "No MAC address: routing uses only IP"], "answer": 0, "why": "The frame only crosses the first link, to the router; the IP destination stays the final host.", "revise": "Reti 1, Link Layer 39–44"}, {"q": "How many usable host addresses does a /28 subnet have?", "options": ["14", "16", "28", "30"], "answer": 0, "why": "32 − 28 = 4 host bits: 16 addresses, minus the network and broadcast addresses.", "revise": "Reti 1, Data Plane 48–51"}]};</script>
+<script src="../assets/quiz.js"></script>
+</body></html>

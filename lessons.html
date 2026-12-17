@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lessons and slides · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="lessons.html" class=on>Lessons and slides</a><a href="labs.html">Labs and reports</a><a href="prerequisites.html">Prerequisites and quizzes</a><a href="exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<h1>Lessons and slides</h1>
+<p class="lead">Every lesson with its slides and every lab with its instructions. <b>PDF</b> opens the slides; <b>PPTX</b> downloads the editable PowerPoint, with animations and speaker notes. Slides are published before each lesson.</p>
+<nav class="jump"><a href="#w1">W1</a> <a href="#w2">W2</a> <a href="#w3">W3</a> <a href="#w4">W4</a> <a href="#w5">W5</a> <a href="#w6">W6</a> <a href="#w7">W7</a> <a href="#w8">W8</a> <a href="#w9">W9</a> <a href="#w10">W10</a> <a href="#w11">W11</a> <a href="#w12">W12</a></nav>
+
+<section class="week" id="w1" data-date="2027-02-25">
+<h2><span class="wn">Week 1</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 22 Feb, 14:00–16:00 <span class="who">Rizzo</span></div>
+<h3>Course introduction, containers and Kathará</h3><p>Goals and organisation of the course, the lab method (predict, design, apply, verify), lab reports and the exam, the AI rule. How network emulation works: containers against virtual machines, network namespaces, veth pairs and bridges; Kathará concepts.</p><ul class="decks"><li><span class="dt">Course introduction</span> <a class="fmt pdf" href="files/Theory_slides/Complementi_di_Reti.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/Complementi_di_Reti.pptx">PPTX</a></li><li><span class="dt">Containers and network namespaces</span> <a class="fmt pdf" href="files/Theory_slides/Intro_to_Docker.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/Intro_to_Docker.pptx">PPTX</a></li><li><span class="dt">Introduction to Kathará</span> <a class="fmt pdf" href="files/Theory_slides/001-kathara-introduction.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/001-kathara-introduction.pptx">PPTX</a></li></ul><p class="extras"><a href="prerequisites.html#w1">What to revise</a> · <a href="quizzes/w01-before-the-course.html">Self-check quiz</a></p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 1</span> Thu 25 Feb, 11:00–13:00 <span class="who">Rizzo</span></div>
+<h3>The course VM and a first Kathará lab</h3><p>Import and boot the course virtual machine, clone the lab repository inside it, run a first two-host Kathará lab. You write every file.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K1">LAB-K1: set up the course VM</a></li><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K2">LAB-K2: two hosts</a></li></ul><p class="small">Report due <b>Thu 11 Mar</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w2" data-date="2027-03-04">
+<h2><span class="wn">Week 2</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 1 Mar, 14:00–16:00 <span class="who">Garetto</span></div>
+<h3>Basic connectivity and static routing on Linux</h3><p>Addressing plans, routing tables, the ip command, ARP, measuring with iperf3.</p><ul class="decks"><li><span class="dt">Two computers</span> <a class="fmt pdf" href="files/Theory_slides/two-computers.pdf">PDF</a></li><li><span class="dt">Static routing</span> <a class="fmt pdf" href="files/Theory_slides/static-routing.pdf">PDF</a></li><li><span class="dt">ARP</span> <a class="fmt pdf" href="files/Theory_slides/lab_arp.pdf">PDF</a></li><li><span class="dt">Linux networking commands: net-tools against iproute2</span> <a class="fmt pdf" href="files/Theory_slides/Linux%20Networking%20Commands_%20net-tools%20vs%20iproute2.pdf">PDF</a></li><li><span class="dt">iperf3</span> <a class="fmt pdf" href="files/Theory_slides/iperf3.pdf">PDF</a></li></ul></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 2</span> Thu 4 Mar, 11:00–13:00 <span class="who">Garetto</span></div>
+<h3>Static routing</h3><p>Single router, linear and loop topologies, with addresses derived from your matricola. You write every file.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K3">LAB-K3: static routing</a></li></ul><p class="small">Report due <b>Thu 18 Mar</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w3" data-date="2027-03-11">
+<h2><span class="wn">Week 3</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 8 Mar, 14:00–16:00 <span class="who">Rizzo</span></div>
+<h3>Routing with FRR, and RIP</h3><p>FRR daemons and vtysh, RIB and FIB, administrative distance. RIP in practice: count to infinity, split horizon, triggered updates, timers.</p><ul class="decks"><li><span class="dt">Routing with FRR</span> <a class="fmt pdf" href="files/Theory_slides/frr.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/006-kathara-lab_frr_GR_V1.pptx">PPTX</a></li><li><span class="dt">RIP</span> <a class="fmt pdf" href="files/Theory_slides/rip.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/009-kathara-lab_rip_GR_V1.pptx">PPTX</a></li></ul><p class="extras"><a href="prerequisites.html#w3">What to revise</a> · <a href="quizzes/w03-frr-and-rip.html">Self-check quiz</a></p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 3</span> Thu 11 Mar, 11:00–13:00 <span class="who">Rizzo</span></div>
+<h3>FRR and RIP</h3><p>Configure RIP on four routers, predict the routing tables, fail a link, watch count to infinity and the recovery. Last lab where you write every file.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-FRR%20and%20RIP">LAB FRR and RIP</a></li></ul><p class="small">Report due <b>Thu 25 Mar</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w4" data-date="2027-03-18">
+<h2><span class="wn">Week 4</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 15 Mar, 14:00–16:00 <span class="who">Rizzo</span></div>
+<h3>OSPF, single and multi-area</h3><p>LSAs and the link-state database, SPF, DR and BDR, costs and convergence; areas and stub areas.</p><ul class="decks"><li><span class="dt">OSPF, part 1</span> <a class="fmt pdf" href="files/Theory_slides/lab_ospf_theory.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/lab_ospf_theory.pptx">PPTX</a></li><li><span class="dt">OSPF, part 2: areas</span> <a class="fmt pdf" href="files/Theory_slides/lab_ospf_areas.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/lab_ospf_areas.pptx">PPTX</a></li></ul><p class="extras"><a href="prerequisites.html#w4">What to revise</a> · <a href="quizzes/w04-ospf.html">Self-check quiz</a></p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 4</span> Thu 18 Mar, 11:00–13:00 <span class="who">Rizzo</span></div>
+<h3>OSPF</h3><p>Topology and interfaces are provided; you write the OSPF lines. Predict paths, change costs, fail a link, add loss, measure reconvergence against your prediction.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/blob/main/LAB_RIP_II_OSPF/LAB_OSPF_I.md">LAB OSPF I</a></li></ul><p class="small">Report due <b>Thu 1 Apr</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w5" data-date="2027-04-01">
+<h2><span class="wn">Week 5</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 22 Mar, 14:00–16:00 <span class="who">Garetto</span></div>
+<h3>BGP</h3><p>BGP sessions and attributes, path selection, policy, multihoming with local preference and AS-path prepending, failure detection.</p><ul class="decks"><li><span class="dt">BGP: introduction</span> <a class="fmt pdf" href="files/Theory_slides/BGP_intro.pdf">PDF</a></li><li><span class="dt">BGP: stub networks and multihoming</span> <a class="fmt pdf" href="files/Theory_slides/BGP_stubs.pdf">PDF</a></li></ul></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 5</span> Thu 1 Apr, 11:00–13:00 <span class="who">Garetto</span></div>
+<h3>BGP multihoming</h3><p>Bring up an eBGP session on a provided skeleton, set primary and backup providers, run the failure experiments.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K5">LAB-K5: BGP multihoming</a></li><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K4">LAB-K4: BGP peering (warm-up)</a></li></ul><p class="small">Report due <b>Thu 15 Apr</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w6" data-date="2027-04-08">
+<h2><span class="wn">Week 6</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 5 Apr, 14:00–16:00 </div>
+<h3>To be announced</h3><p class="muted">Content to be announced.</p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab</span> Thu 8 Apr, 11:00–13:00 </div>
+<h3>To be announced</h3><p class="muted">To be announced.</p></div>
+</div></section>
+<section class="week" id="w7" data-date="2027-04-15">
+<h2><span class="wn">Week 7</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 12 Apr, 14:00–16:00 <span class="who">Garetto</span></div>
+<h3>BGP in the data centre</h3><p>Clos fabrics, eBGP on every tier, ECMP.</p><ul class="decks"><li><span class="dt">BGP in the data centre</span> <a class="fmt pdf" href="files/Theory_slides/BGP_datacenter.pdf">PDF</a></li><li><span class="dt">Kathará lab: data-centre BGP</span> <a class="fmt pdf" href="files/LAB-K6/data-center-bgp/051-kathara-lab_data-center-bgp.pdf">PDF</a></li></ul></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 6</span> Thu 15 Apr, 11:00–13:00 <span class="who">Garetto</span></div>
+<h3>BGP Clos fabric</h3><p>Read the configurations, compute the AS paths before running, show ECMP, fail links.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K6">LAB-K6: data-centre BGP</a></li></ul><p class="small">Report due <b>Thu 29 Apr</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w8" data-date="2027-04-22">
+<h2><span class="wn">Week 8</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 19 Apr, 14:00–16:00 <span class="who">Rizzo</span></div>
+<h3>Software-defined networking</h3><p>The OpenFlow pipeline in Open vSwitch, reactive and proactive rules, a Ryu learning switch, failures and consistency; the same reachability problem solved centrally and with OSPF.</p><ul class="decks"><li><span class="dt">Software-defined networking</span> <a class="fmt pdf" href="files/Theory_slides/SDN.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/SDN.pptx">PPTX</a></li></ul><p class="extras"><a href="prerequisites.html#w8">What to revise</a> · <a href="quizzes/w08-sdn.html">Self-check quiz</a></p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 7</span> Thu 22 Apr, 11:00–13:00 <span class="who">Rizzo</span></div>
+<h3>SDN with Open vSwitch and Ryu <span class="tag new">new</span></h3><p>On a provided topology, write the forwarding logic (flow rules or a short controller app), predict and verify the flows, and compare a link failure with OSPF.</p><ul class="links"><li>LAB-SDN <span class="fmt soon">published before the lab</span></li></ul><p class="small">Report due <b>Thu 6 May</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w9" data-date="2027-04-29">
+<h2><span class="wn">Week 9</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 26 Apr, 14:00–16:00 <span class="who">Garetto</span></div>
+<h3>DNS and load balancing</h3><p>DNS infrastructure and two-level load balancing (DNS and layer 4).</p><ul class="decks"><li><span class="dt">DNS and load balancing</span> <a class="fmt pdf" href="files/Theory_slides/load_balancing.pdf">PDF</a></li></ul></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 8</span> Thu 29 Apr, 11:00–13:00 <span class="who">Garetto</span></div>
+<h3>Two-level load balancing</h3><p>Load balancing for a web service: DNS capture, distribution across servers, failures.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-K7">LAB-K7: two-level load balancing</a></li></ul><p class="small">Report due <b>Thu 13 May</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w10" data-date="2027-05-06">
+<h2><span class="wn">Week 10</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 3 May, 14:00–16:00 <span class="who">Rizzo</span></div>
+<h3>Transport: congestion control and QUIC (flipped) <span class="tag flipped">flipped</span></h3><p>Study the transport recap at home before the lesson. In class: congestion control (Reno, CUBIC, BBR), QUIC, fairness, bufferbloat.</p><ul class="decks"><li><span class="dt">Transport, part 1 (home study)</span> <a class="fmt pdf" href="files/Theory_slides/Transport%20layer%20Compreti_Part_1.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/Transport%20layer%20Compreti_Part_1.pptx">PPTX</a></li><li><span class="dt">Transport, part 2: home study</span> <a class="fmt pdf" href="files/Theory_slides/Transport%20layer%20Compreti%20part%202%20-%20home%20study.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/Transport%20layer%20Compreti%20part%202%20-%20home%20study.pptx">PPTX</a></li><li><span class="dt">Transport, part 2: in class</span> <a class="fmt pdf" href="files/Theory_slides/Transport%20layer%20Compreti%20part%202.pdf">PDF</a><a class="fmt pptx" href="files/Theory_slides/Transport%20layer%20Compreti%20part%202.pptx">PPTX</a></li><li><span class="dt">Rate adaptation, congestion control and fairness: a tutorial (reading)</span> <a class="fmt pdf" href="files/Theory_slides/Rate%20adaptation%2C%20Congestion%20Control%20and%20Fairness_%20A%20Tutorial.pdf">PDF</a></li></ul><p class="extras"><a href="prerequisites.html#w10">What to revise</a> · <a href="quizzes/w10-transport.html">Self-check quiz</a></p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 9</span> Thu 6 May, 11:00–13:00 <span class="who">Rizzo</span></div>
+<h3>QUIC congestion control</h3><p>Run congestion-control scenarios: write the hypothesis and sketch the expected plot before each run, then design one scenario yourself.</p><ul class="links"><li><a href="https://github.com/rizzogianluca/26-27/tree/main/LAB-CongestionControl">LAB-CongestionControl</a></li></ul><p class="small">Report due <b>Thu 20 May</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w11" data-date="2027-05-13">
+<h2><span class="wn">Week 11</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 10 May, 14:00–16:00 <span class="who">Garetto</span></div>
+<h3>QoS and traffic classes with tc</h3><p>Queueing disciplines, priority, weighted fair queuing, shaping with tc.</p><ul class="decks"><li><span class="dt">Traffic control with tc</span> <a class="fmt pdf" href="files/Theory_slides/tc_traffic_control.pdf">PDF</a></li></ul></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab 10</span> Thu 13 May, 11:00–13:00 <span class="who">Garetto</span></div>
+<h3>Traffic classes <span class="tag new">new</span></h3><p>A VoIP-like flow against TCP at a bottleneck: FIFO first, then priority and WFQ-style scheduling with tc.</p><ul class="links"><li>LAB-QoS <span class="fmt soon">published before the lab</span></li></ul><p class="small">Report due <b>Thu 27 May</b> via the report form <span class="tbc">link to come</span>.</p></div>
+</div></section>
+<section class="week" id="w12" data-date="2027-05-20">
+<h2><span class="wn">Week 12</span></h2>
+<div class="grid2">
+<div class="card theory"><div class="when"><span class="tag theory">Theory</span> Mon 17 May, 14:00–16:00 <span class="who">Garetto and Rizzo</span></div>
+<h3>Lab report clinic</h3><p>Feedback on the reports submitted so far: common mistakes, what a good prediction and verification look like, what the oral exam asks.</p></div>
+<div class="card lab"><div class="when"><span class="tag lab">Lab</span> Thu 20 May, 11:00–13:00 <span class="who">Garetto and Rizzo</span></div>
+<h3>Catch-up lab and report advice</h3><p>Finish any lab, get advice on the last reports, rehearse the what-if questions of the oral.</p></div>
+</div></section>
+<section><h2>Further reading</h2><ul class="decks"><li><span class="dt">IPv6 basics</span> <a class="fmt pdf" href="files/Theory_slides/basic-ipv6.pdf">PDF</a></li></ul></section>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="assets/site.js"></script>
+</body></html>

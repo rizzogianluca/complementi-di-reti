@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W8: SDN · self-check · Complementi di Reti</title>
+<link rel="stylesheet" href="../assets/quiz.css"></head>
+<body><main>
+<p class="small"><a href="../">Complementi di Reti 2026/27</a> › <a href="./">Self-check quizzes</a></p>
+<h1>W8: SDN: self-check</h1>
+<p class="sub">Data and control plane, generalized forwarding and OpenFlow from Reti 1. About 10 minutes, no marks, nothing is recorded.</p>
+<p class="small">If you need to revise: Reti e Sicurezza delle Reti 2025/26 (Corso A decks), Livello di rete, Data Plane 5–8 and 79–88; Control Plane 4–7 and 78–100; Link Layer 55–58.</p>
+<form id="quiz" onsubmit="return false"></form>
+<p><button id="check" type="button">Check my answers</button> <button id="reset" class="secondary" type="button">Start again</button></p>
+<div id="result"></div>
+</main>
+<script>window.QUIZ = {"title": "W8: SDN", "questions": [{"q": "In SDN, who computes and installs forwarding rules?", "options": ["A logically centralized remote controller", "Each switch, by running OSPF", "The end hosts", "The DNS servers"], "answer": 0, "why": "SDN moves the control plane out of the switches.", "revise": "Reti 1, Control Plane 4–7 and 86–90"}, {"q": "Which list names the parts of an OpenFlow flow table entry?", "options": ["Match fields, priority, actions, counters", "Destination prefix, next hop, metric", "Source port, destination port, checksum", "MAC address, switch port, age"], "answer": 0, "why": "Generalized forwarding is match plus action, with priorities and counters.", "revise": "Reti 1, Data Plane 80–82"}, {"q": "Can destination-based forwarding send traffic to the same destination on two paths depending on the source? Can generalized forwarding?", "options": ["No; yes, by matching on the source as well", "Yes; yes", "No; no", "Yes; no"], "answer": 0, "why": "Destination-based tables look only at the destination address.", "revise": "Reti 1, Control Plane 83–85"}, {"q": "What does a packet-in message do?", "options": ["The switch sends a packet (or its header) to the controller", "The controller installs a rule", "The controller tells the switch to send a packet", "A switch reports a port going down"], "answer": 0, "why": "packet-in goes from switch to controller; flow-mod and packet-out go the other way.", "revise": "Reti 1, Control Plane 91–93"}, {"q": "A switch receives a frame for a MAC address it has not learned yet. What does a self-learning switch do?", "options": ["Floods it on all ports except the one it came from", "Drops it", "Sends it back on the incoming port", "Asks the DNS"], "answer": 0, "why": "Unknown destinations are flooded; the switch learns from source addresses.", "revise": "Reti 1, Link Layer 55–58"}, {"q": "Which API faces the network applications, and which the switches?", "options": ["Northbound faces the applications; southbound (e.g. OpenFlow) faces the switches", "Southbound faces the applications; northbound the switches", "Both face the switches", "Both face the applications"], "answer": 0, "why": "The controller sits between applications above and switches below.", "revise": "Reti 1, Control Plane 88–90"}]};</script>
+<script src="../assets/quiz.js"></script>
+</body></html>

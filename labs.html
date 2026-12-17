@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labs and reports · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="index.html">Home</a><a href="calendar.html">Calendar</a><a href="lessons.html">Lessons and slides</a><a href="labs.html" class=on>Labs and reports</a><a href="prerequisites.html">Prerequisites and quizzes</a><a href="exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<h1>Labs and lab reports</h1>
+<p class="lead">Ten labs, on Thursdays in the Dijkstra lab. After each lab you submit a short report through an online form. The reports are what the oral exam discusses.</p>
+
+<div class="grid2">
+<section class="card">
+<h2>How every lab works</h2>
+<ol>
+<li><b>Predict</b> what the network will do, before touching it: tables, paths, timings, plots.</li>
+<li><b>Design</b> the change that gets you the behaviour asked for.</li>
+<li><b>Apply</b> it on the emulated network.</li>
+<li><b>Verify</b>: compare what you measure with what you predicted, and explain any difference.</li>
+</ol>
+<p class="small">Labs 1 to 3: you write every file. From Lab 4 the topology, start-up files and addresses are provided; you write the protocol configuration.</p>
+</section>
+<section class="card">
+<h2>Environment</h2>
+<p>Use the <b>course virtual machine</b> (VirtualBox, Ubuntu with Docker and Kathará). It is the only supported environment: problems on other setups are yours to solve. You install it in Lab 1; the labs are cloned from the course repository inside it, and their Docker images download on first use, so the first lab needs network access.</p>
+</section>
+</div>
+
+<section class="card">
+<h2>Lab reports</h2>
+<ul>
+<li><b>One report per lab</b>, submitted through the online report form <span class="tbc">link to come</span>.</li>
+<li><b>Deadline:</b> between one and three weeks after the lab; the date for each lab is in the table below.</li>
+<li><b>Content:</b> your prediction, the design of your change, the evidence from the network (outputs, captures, plots), and what would change if a parameter changed.</li>
+<li><b>Advice:</b> ask about a report at the next Thursday lab, before you submit it.</li>
+<li><b>Your own work.</b> You may use AI only to check your results, not to do the lab or write the report. Say in the report what you checked with AI.</li>
+</ul>
+</section>
+
+<h2>Deadlines</h2>
+<div class="scroll"><table class="sched" id="deadlines"><thead><tr><th>Lab</th><th>Topic</th><th>Lab day</th><th>Report due</th></tr></thead><tbody><tr id="lab1" data-date="2027-03-11"><td>Lab 1</td><td><a href="lessons.html#w1">The course VM and a first Kathará lab</a></td><td>Thu 25 Feb</td><td><b>Thu 11 Mar</b>, 23:59</td></tr><tr id="lab2" data-date="2027-03-18"><td>Lab 2</td><td><a href="lessons.html#w2">Static routing</a></td><td>Thu 4 Mar</td><td><b>Thu 18 Mar</b>, 23:59</td></tr><tr id="lab3" data-date="2027-03-25"><td>Lab 3</td><td><a href="lessons.html#w3">FRR and RIP</a></td><td>Thu 11 Mar</td><td><b>Thu 25 Mar</b>, 23:59</td></tr><tr id="lab4" data-date="2027-04-01"><td>Lab 4</td><td><a href="lessons.html#w4">OSPF</a></td><td>Thu 18 Mar</td><td><b>Thu 1 Apr</b>, 23:59</td></tr><tr id="lab5" data-date="2027-04-15"><td>Lab 5</td><td><a href="lessons.html#w5">BGP multihoming</a></td><td>Thu 1 Apr</td><td><b>Thu 15 Apr</b>, 23:59</td></tr><tr id="lab6" data-date="2027-04-29"><td>Lab 6</td><td><a href="lessons.html#w7">BGP Clos fabric</a></td><td>Thu 15 Apr</td><td><b>Thu 29 Apr</b>, 23:59</td></tr><tr id="lab7" data-date="2027-05-06"><td>Lab 7 <span class="tag new">new</span></td><td><a href="lessons.html#w8">SDN with Open vSwitch and Ryu</a></td><td>Thu 22 Apr</td><td><b>Thu 6 May</b>, 23:59</td></tr><tr id="lab8" data-date="2027-05-13"><td>Lab 8</td><td><a href="lessons.html#w9">Two-level load balancing</a></td><td>Thu 29 Apr</td><td><b>Thu 13 May</b>, 23:59</td></tr><tr id="lab9" data-date="2027-05-20"><td>Lab 9</td><td><a href="lessons.html#w10">QUIC congestion control</a></td><td>Thu 6 May</td><td><b>Thu 20 May</b>, 23:59</td></tr><tr id="lab10" data-date="2027-05-27"><td>Lab 10 <span class="tag new">new</span></td><td><a href="lessons.html#w11">Traffic classes</a></td><td>Thu 13 May</td><td><b>Thu 27 May</b>, 23:59</td></tr></tbody></table></div>
+<p class="small">Dates follow the provisional calendar <span class="tbc" title="Provisional: the 2027 timetable is not published yet">provisional</span> and are confirmed on Moodle.</p>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="assets/site.js"></script>
+</body></html>
