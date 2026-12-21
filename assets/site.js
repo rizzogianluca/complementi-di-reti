@@ -19,3 +19,26 @@
     up.insertAdjacentHTML("afterend", "<p>The lessons of this year are over. Good luck with the exam.</p>");
   }
 })();
+// Copy buttons on commands (lab pages and how-tos).
+(function () {
+  function copy(text, el, done) {
+    var ok = function () { el.classList.add(done); setTimeout(function () { el.classList.remove(done); }, 1200); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  }
+  document.querySelectorAll(".code .copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      copy(b.parentNode.querySelector("code").textContent, b, "done");
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200);
+    });
+  });
+  document.querySelectorAll("code.cmd").forEach(function (c) {
+    c.addEventListener("click", function () { copy(c.textContent, c, "copied"); });
+  });
+})();

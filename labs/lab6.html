@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 6. BGP in a data centre · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › Lab 6</p>
+<h1 class="labtitle">Lab 6. BGP in a data centre <span class="dur big" title="Expected total work: preparation, lab session and report">about 4 hours</span></h1>
+<p class="meta">Week 7 · Thu 15 Apr, 11:00–13:00, Laboratorio Dijkstra · Michele Garetto · report due <b>Thu 29 Apr, 23:59</b></p>
+<nav class="jump"><a href="#report">Your report</a> <a href="#k61-multilayer-data-center-configuration">K6.1 Multilayer data center (configuration)</a> <a href="#k62-multilayer-data-center-running">K6.2 Multilayer data center (running)</a> <a href="#k63-failures-optional">K6.3 Failures (optional)</a> <a href="#feedback">Feedback</a> <a href="#send">Submit</a></nav>
+
+<section class="card reportid" id="report">
+<h2>Your report</h2>
+<p>This page is the lab handout <em>and</em> your report: under each question there is a box for your answer. What you type is kept in this browser as you type. <b>Save online</b> keeps a copy on the course server, so you can continue on another computer; <b>Submit</b> hands the report in. You can change it and submit it again as often as you like until <b class="deadline">Thu 29 Apr, 23:59</b>: the last version you submit is your report.</p>
+<div class="idrow">
+<label>UniTo e-mail <input id="r-email" type="email" autocomplete="email" placeholder="name.surname@edu.unito.it"></label>
+<label>Report key <input id="r-key" type="password" autocomplete="current-password" placeholder="at least 6 characters"></label>
+<button type="button" class="secondary load-online">Load my saved report</button>
+</div>
+<p class="small">The first time you save, the key you write becomes yours for all the labs: use the same one every time, on every computer. It only protects your reports: do not reuse a password. Forgot it? Write to the lecturer.</p>
+<p class="offline-note small"><b>Online submission is not open yet.</b> Your answers are kept in this browser; use <em>Download a copy</em> at the end of the page to keep them safe.</p>
+<div id="conflict" class="adm important" hidden><p>This browser has changes you have not sent, and a different version was saved online on <b class="when"></b>. Which one do you want to keep?</p>
+<p><button type="button" class="use-online">Use the version saved online</button> <button type="button" class="secondary keep-local">Keep this browser's version</button></p></div>
+<p class="closed-note"><b>The deadline has passed.</b> This is the report as you last saved it; it can no longer be changed.</p>
+</section>
+
+<div class="handout">
+<h2 id="k61-multilayer-data-center-configuration">K6.1 Multilayer data center (configuration)</h2>
+<p>As preliminary step, study the <a href="../files/LAB-K6/data-center-bgp/051-kathara-lab_data-center-bgp.pdf">slides on BGP peering</a></p>
+<p>The topology figure is reported below:</p>
+<p class="fig"><img src="../files/LAB-K6/Figs/lab5.5-topo.png" alt="topo" loading="lazy"></p>
+<p>Before running the lab:</p>
+<ol><li>Check the files in the <a href="../files/LAB-K6/data-center-bgp/kathara-lab_data-center-bgp.zip">lab folder</a>. As a suggestion, a simple way to access the file from the root folder of the lab is to use the command <code>cat</code>. E.g., <code class="cmd" title="Click to copy">cat lab.conf</code>, <code class="cmd" title="Click to copy">cat tof*startup</code>, <code class="cmd" title="Click to copy">cat tof_1_2_*/etc/frr/bgpd.conf</code>. Use <code>[TAB]</code> for autocompletion! To evaluate the differences between file configurations, exploit <code>diff</code>. E.g., <code class="cmd" title="Click to copy">diff spine_1_1_1.startup leaf_1_0_1.startup</code>,<code class="cmd" title="Click to copy">diff tof_1_2_1/etc/frr/bgpd.conf tof_1_2_2/etc/frr/bgpd.conf</code>. To scan across multiple files and identify some specific lines, use <code>grep</code>. E.g., <code class="cmd" title="Click to copy">grep peer-group */etc/frr/bgpd.conf</code> or <code class="cmd" title="Click to copy">grep peer-group */etc/frr/bgpd.conf|grep -v interface</code>.</li></ol>
+<div class="ans mono" data-id="qk6-1-1"><label for="a-qk6-1-1">K6.1 · Question 1</label><textarea id="a-qk6-1-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Find the local id (e.g., eth0, eth1) of each interface in the network topology and report in the topology figure. How did you discover such information?</li></ol>
+<div class="ans" data-id="qk6-1-2"><label for="a-qk6-1-2">K6.1 · Question 2</label><textarea id="a-qk6-1-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Check the startup file of each device. What are the interfaces for which the IP addresses have been configured?</li></ol>
+<div class="ans mono" data-id="qk6-1-3"><label for="a-qk6-1-3">K6.1 · Question 3</label><textarea id="a-qk6-1-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="4"><li>Just based on the startup file, how the configuration of a router differs from the one of an host? </li></ol>
+<div class="ans" data-id="qk6-1-4"><label for="a-qk6-1-4">K6.1 · Question 4</label><textarea id="a-qk6-1-4" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="5"><li>Report in the topology figure the router id used by BGP for each device.</li></ol>
+<div class="ans mono" data-id="qk6-1-5"><label for="a-qk6-1-5">K6.1 · Question 5</label><textarea id="a-qk6-1-5" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="6"><li>What are the differences in the BGP configuration of the two ToF routers?</li></ol>
+<div class="ans" data-id="qk6-1-6"><label for="a-qk6-1-6">K6.1 · Question 6</label><textarea id="a-qk6-1-6" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="7"><li>What are the three different ECMP policies that can be selected? How do they differ?</li></ol>
+<div class="ans" data-id="qk6-1-7"><label for="a-qk6-1-7">K6.1 · Question 7</label><textarea id="a-qk6-1-7" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="8"><li>Show in the topology figure the name of the peer group associated to each interface.</li></ol>
+<div class="ans mono" data-id="qk6-1-8"><label for="a-qk6-1-8">K6.1 · Question 8</label><textarea id="a-qk6-1-8" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="9"><li>Considering just the topology, compute what would be the AS paths for a the network prefix <code>202.1.1.0/24</code> for the routers shown in the AS table.</li></ol>
+<div class="scroll"><table class="md"><thead><tr><th>Router</th><th>Network prefix</th><th>AS path</th></tr></thead><tbody><tr><td>leaf_2_0_1</td><td>202.1.1.0/24</td><td></td></tr><tr><td>spine_2_1_1</td><td>202.1.1.0/24</td><td></td></tr><tr><td>tof_1_2_1</td><td>202.1.1.0/24</td><td></td></tr><tr><td>spine_1_1_1</td><td>202.1.1.0/24</td><td></td></tr><tr><td>leaf_1_0_1</td><td>202.1.1.0/24</td><td></td></tr></tbody></table></div>
+<div class="ans mono" data-id="qk6-1-9"><label for="a-qk6-1-9">K6.1 · Question 9</label><textarea id="a-qk6-1-9" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="k62-multilayer-data-center-running">K6.2 Multilayer data center (running)</h2>
+<p>Now run the lab.</p>
+<ol><li>With <code class="cmd" title="Click to copy">ping ... -c 1</code>, check the connectivity between two pairs of servers and show the results.</li></ol>
+<div class="ans mono" data-id="qk6-2-1"><label for="a-qk6-2-1">K6.2 · Question 1</label><textarea id="a-qk6-2-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Show the routing tables with the command <code class="cmd" title="Click to copy">show ip bgp</code> within a leaf router, a spine router and a tof router appearing in the above AS table. Compare the AS paths obtained with the command and the ones in the above AS table. Are the same? Do you get additional information with the command with respect to the above AS table?</li></ol>
+<div class="ans mono" data-id="qk6-2-2"><label for="a-qk6-2-2">K6.2 · Question 2</label><textarea id="a-qk6-2-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Send the traffic from the servers attached to leaf_1_0_1 to the servers attached to leaf_2_0_2. Find a way to show that ECMP exploits different paths. Describe the methodology and the results you obtain.</li></ol>
+<div class="ans mono" data-id="qk6-2-3"><label for="a-qk6-2-3">K6.2 · Question 3</label><textarea id="a-qk6-2-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="k63-failures-optional">K6.3 Failures (optional)</h2>
+<ol><li>While operating the datacenter, emulate failures with <code class="cmd" title="Click to copy">ip link set ethX down</code> (where <code>ethx</code> is a proper interface name).</li></ol>
+<div class="ans" data-id="qk6-3-1"><label for="a-qk6-3-1">K6.3 · Question 1</label><textarea id="a-qk6-3-1" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>What happens at BGP level? Is there any impact on the AS paths?</li></ol>
+<div class="ans" data-id="qk6-3-2"><label for="a-qk6-3-2">K6.3 · Question 2</label><textarea id="a-qk6-3-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>What happens on the traffic? Is there any impact on the connectivity between two servers?</li></ol>
+<div class="ans" data-id="qk6-3-3"><label for="a-qk6-3-3">K6.3 · Question 3</label><textarea id="a-qk6-3-3" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="report">Report</h2>
+<p>Your report is what you write in the boxes on this lab's web page: there is no separate document to hand in. Answer each question in the box under it: paste command outputs as text, and add a picture where a figure is asked for (for example the topology figure with your notes, or a capture). Submit it at the end of the page within 2 weeks of the lab: until the deadline you can change it and submit it again as often as you like. You can ask for advice on it at the next Thursday lab, and you will discuss it at the oral exam.</p>
+</div>
+
+<section class="card feedback" id="feedback">
+<h2>Feedback on this lab</h2>
+<p>These answers are sent with your report but are <b>not part of it</b> and are not graded. They help us improve the lab for next year. Be frank.</p>
+<div class="ans" data-group="feedback" data-id="liked"><label for="f-liked">What did you like in this lab?</label><textarea id="f-liked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="worked"><label for="f-worked">What worked well for your learning? What helped you understand?</label><textarea id="f-worked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="improve"><label for="f-improve">What could be improved, and how?</label><textarea id="f-improve" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="hours"><label for="f-hours">How many hours did the lab take you in total (preparation, session and report)? A number is enough.</label><textarea id="f-hours" rows="2"></textarea><div class="pics"></div></div>
+</section>
+
+<section class="card send" id="send">
+<h2>Save and submit</h2>
+<p><span class="count"></span>. <span class="rstatus"></span></p>
+<p><button type="button" class="rbtn save-online secondary">Save online</button>
+<button type="button" class="rbtn submit">Submit the report</button></p>
+<p class="small">You can submit as many times as you like until <span class="deadline"></span>; each submission replaces the previous one, and you get a receipt by e-mail. <b>Save online</b> stores a draft without handing it in.</p>
+<p class="small"><button type="button" class="secondary download">Download a copy</button> <button type="button" class="secondary upload">Load a copy from a file</button> <button type="button" class="secondary print">Print or save as PDF</button></p>
+</section>
+
+<div class="rbar"><div class="wrap"><span class="count"></span> · <span class="rstatus"></span>
+<span class="rbar-b"><button type="button" class="rbtn save-online secondary">Save online</button> <button type="button" class="rbtn submit">Submit</button></span></div></div>
+<div id="flash" hidden></div>
+<script>window.LAB = {"id": "lab6", "title": "Lab 6. BGP in a data centre", "deadline": "2027-04-29T23:59:59+02:00", "endpoint": "", "ids": ["qk6-1-1", "qk6-1-2", "qk6-1-3", "qk6-1-4", "qk6-1-5", "qk6-1-6", "qk6-1-7", "qk6-1-8", "qk6-1-9", "qk6-2-1", "qk6-2-2", "qk6-2-3", "qk6-3-1", "qk6-3-2", "qk6-3-3"], "fb": ["liked", "worked", "improve", "hours"]};</script>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script><script src="../assets/lab.js"></script>
+</body></html>

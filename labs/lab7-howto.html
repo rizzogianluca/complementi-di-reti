@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 7 how-to: Open vSwitch and OS-Ken · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › <a href="lab7.html">Lab 7</a> › How-to</p>
+<h1>Lab 7 how-to: Open vSwitch and OS-Ken</h1>
+<div class="handout"><p>This page collects the <b>commands and code</b> you need in Lab 7. They used to be in the SDN theory slides; the slides now keep only the ideas (flow entries, priorities, the table pipeline, timeouts, reactive against proactive rules, the learning-switch logic, LLDP discovery, failures and consistency). The original slides are in <a href="../files/LAB-SDN/how-to-slides.pdf">how-to-slides.pdf</a>. The full command list is in the lab's <em>Reference commands</em>.</p>
+<div class="adm note"><span class="adm-t">Note</span><p>Everything here is typed inside the switches or on <code>c0</code>, so it is the same on the command line and in KaaS.</p></div>
+<h2 id="1-open-vswitch-two-tools">1. Open vSwitch: two tools</h2>
+<ul><li><code class="cmd" title="Click to copy">ovs-vsctl</code> <b>configures</b> the switch: bridges, ports, which controller.</li><li><code class="cmd" title="Click to copy">ovs-ofctl</code> <b>speaks OpenFlow</b> to it: reads and writes the flow tables. Always add <code>-O OpenFlow13</code>.</li></ul>
+<p>How a switch like those of the lab is built (the lab's startup files already do this):</p>
+<div class="code"><pre><code>ovs-vsctl add-br s1
+ovs-vsctl add-port s1 eth1
+ovs-vsctl add-port s1 eth2
+ovs-vsctl set bridge s1 protocols=OpenFlow13
+ovs-vsctl set-controller s1 tcp:10.0.0.100:6653   # omit to use the switch without a controller
+ovs-vsctl show                                    # bridges, ports, controller, &quot;is_connected&quot;
+ovs-ofctl -O OpenFlow13 dump-flows s1             # the flow table</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<h2 id="2-rules-by-hand">2. Rules by hand</h2>
+<div class="code"><pre><code>ovs-ofctl -O OpenFlow13 add-flow s1 &quot;priority=200,tcp,tp_dst=80,actions=drop&quot;
+ovs-ofctl -O OpenFlow13 add-flow s1 &quot;priority=100,ip,nw_dst=10.0.0.2,actions=output:2&quot;
+ovs-ofctl -O OpenFlow13 add-flow s1 &quot;priority=100,arp,actions=flood&quot;
+ovs-ofctl -O OpenFlow13 dump-flows s1</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Before running these three: which hosts can reach which, and which of them can open a web page? Then check with <code>ping</code> and <code>curl</code>, and read the <code>n_packets</code> counters in <code>dump-flows</code>.</p>
+<ul><li>Match fields: <code>in_port=N</code>, <code>dl_src=</code>/<code>dl_dst=</code> (MAC), <code>arp</code>, <code>ip</code>, <code>nw_src=</code>/<code>nw_dst=</code> (IP), <code>tcp</code>/<code>udp</code> with <code>tp_src=</code>/<code>tp_dst=</code>.</li><li>Actions: <code>output:N</code>, <code>flood</code>, <code>drop</code>, <code>controller</code>, <code>goto_table:N</code>, <code>group:N</code>.</li><li>Options: <code>table=N</code>, <code>idle_timeout=T</code>, <code>hard_timeout=T</code>.</li><li>Port numbers are OpenFlow numbers: <code class="cmd" title="Click to copy">ovs-ofctl -O OpenFlow13 show s1</code> maps them to interface names.</li></ul>
+<h2 id="3-a-controller-application-in-os-ken">3. A controller application in OS-Ken</h2>
+<p>An application is a Python class that reacts to OpenFlow events. OS-Ken is the maintained fork of Ryu: same API, imports from <code>os_ken</code>.</p>
+<div class="code"><pre><code>class MyApp(app_manager.OSKenApp):
+    OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
+
+    @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
+    def packet_in(self, ev):
+        msg = ev.msg
+        dp = msg.datapath              # the switch that sent it
+        in_port = msg.match[&#x27;in_port&#x27;]
+        ...</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<div class="scroll"><table class="md"><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><code>EventOFPSwitchFeatures</code></td><td>a switch has connected: install the table-miss entry (send to controller)</td></tr><tr><td><code>EventOFPPacketIn</code></td><td>a packet reached the controller</td></tr><tr><td><code>EventOFPPortStatus</code></td><td>a port went up or down</td></tr></tbody></table></div>
+<p>Run it on <code>c0</code>: <code class="cmd" title="Click to copy">cd /shared &amp;&amp; osken-manager my_app.py</code>.</p>
+<p>The pieces of the API you need in Part 2 (the learning-switch <em>logic</em> is in the W8 slides; writing it is your task):</p>
+<div class="code"><pre><code>ofp, parser = dp.ofproto, dp.ofproto_parser
+eth = packet.Packet(msg.data).get_protocol(ethernet.ethernet)   # eth.src, eth.dst
+
+actions = [parser.OFPActionOutput(PORT)]          # PORT can be ofp.OFPP_FLOOD
+match = parser.OFPMatch(in_port=N, eth_dst=MAC)   # any OpenFlow match fields
+inst = [parser.OFPInstructionActions(ofp.OFPIT_APPLY_ACTIONS, actions)]
+
+# install a rule in the switch (a flow-mod)
+dp.send_msg(parser.OFPFlowMod(datapath=dp, priority=P, match=match,
+                              instructions=inst, idle_timeout=T))
+
+# send this one packet out of the switch (a packet-out)
+dp.send_msg(parser.OFPPacketOut(datapath=dp, buffer_id=ofp.OFP_NO_BUFFER,
+                                in_port=N, actions=actions, data=msg.data))</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div></div>
+<p><a href="lab7.html">Back to the lab and your report</a></p>
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script>
+</body></html>

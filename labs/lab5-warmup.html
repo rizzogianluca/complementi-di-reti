@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 5, warm-up. BGP peering · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › Lab 5</p>
+<h1 class="labtitle">Lab 5, warm-up. BGP peering <span class="dur big" title="Expected total work: preparation, lab session and report">about 3 hours</span></h1>
+<p class="meta">Week 5 · Thu 1 Apr, 11:00–13:00, Laboratorio Dijkstra · Michele Garetto · report due <b>Thu 15 Apr, 23:59</b></p>
+<nav class="jump"><a href="#report">Your report</a> <a href="#41-summary-of-the-steps-to-emulate-a-network-with-bgp">4.1 Summary of the steps to emulate a network with BGP</a> <a href="#42-useful-commands-in-vtysh">4.2 Useful commands in vtysh</a> <a href="#43-peerring-between-two-routers">4.3 Peerring between two routers</a> <a href="#44-bgp-announcements-with-2-ass">4.4 BGP Announcements with 2 ASs</a> <a href="#44-partial-solution">4.4 (Partial solution)</a> <a href="#45-bgp-announcements-with-a-linear-topology">4.5 BGP Announcements with a linear topology</a> <a href="#46-optional-bgp-announcements-for-a-loop-topology">4.6 (Optional) BGP Announcements for a loop topology</a> <a href="#feedback">Feedback</a> <a href="#send">Submit</a></nav>
+
+<section class="card reportid" id="report">
+<h2>Your report</h2>
+<p>This page is the lab handout <em>and</em> your report: under each question there is a box for your answer. What you type is kept in this browser as you type. <b>Save online</b> keeps a copy on the course server, so you can continue on another computer; <b>Submit</b> hands the report in. You can change it and submit it again as often as you like until <b class="deadline">Thu 15 Apr, 23:59</b>: the last version you submit is your report.</p>
+<div class="idrow">
+<label>UniTo e-mail <input id="r-email" type="email" autocomplete="email" placeholder="name.surname@edu.unito.it"></label>
+<label>Report key <input id="r-key" type="password" autocomplete="current-password" placeholder="at least 6 characters"></label>
+<button type="button" class="secondary load-online">Load my saved report</button>
+</div>
+<p class="small">The first time you save, the key you write becomes yours for all the labs: use the same one every time, on every computer. It only protects your reports: do not reuse a password. Forgot it? Write to the lecturer.</p>
+<p class="offline-note small"><b>Online submission is not open yet.</b> Your answers are kept in this browser; use <em>Download a copy</em> at the end of the page to keep them safe.</p>
+<div id="conflict" class="adm important" hidden><p>This browser has changes you have not sent, and a different version was saved online on <b class="when"></b>. Which one do you want to keep?</p>
+<p><button type="button" class="use-online">Use the version saved online</button> <button type="button" class="secondary keep-local">Keep this browser's version</button></p></div>
+<p class="closed-note"><b>The deadline has passed.</b> This is the report as you last saved it; it can no longer be changed.</p>
+</section>
+
+<div class="handout">
+<h2 id="41-summary-of-the-steps-to-emulate-a-network-with-bgp">4.1 Summary of the steps to emulate a network with BGP</h2>
+<div class="adm tip"><span class="adm-t">Tip</span><p>Under the folder <code>template/</code> it is possible to find a template for a single router <code>rX</code>. From the folder <code>LAB-K4</code>, you can copy the template by: <code>cp -r template/ LAB_FOLDER</code> where <code>LAB_FOLDER</code> is your lab folder. Read the detailed instructions below before doing it.</p></div>
+<p>The main steps to follow to perform a completely new lab on BGP is the following:</p>
+<ol><li>Create a new folder for your lab and enter it. </li><li>Create a <code>lab.conf</code> file with the topology and the images of each node. The router image should be <code>frr</code> as in the following example: <code>rX[image]=&quot;kathara/frr&quot;</code> </li><li>Create a <code>rX.startup</code> file for each router (say <code>rX</code>), assigning the IP address for each interface. Typically, you do not have to set the routing tables, since they will be computed by the routing protocol. Add also a line with <code class="cmd" title="Click to copy">systemctl start frr</code> to start the routing daemon. See the <a href="../files/LAB-K4/template/rX.startup">rX.config</a> template</li><li>Create, for each router (say <code>rX</code>), a folder sequence as <code>rX/etc/frr/</code> and with all the following files:<ul><li>a file <code>daemons</code> with all the options required to start the routing daemaons. Use the <a href="../files/LAB-K4/template/rX/etc/frr/daemons">daemons</a> template</li><li>a file <code class="cmd" title="Click to copy">vtysh.conf</code> to configure the shell used to interact with BGP daemon <code>bgpd</code>. In particular, you must change the hostname into <code>hostname rX-frr</code> with the proper <code>rX</code>.</li><li>a file <code>frr.conf</code> to configure BGP. This is the most important file to modify to control the behavior of BGP. Use the <a href="../files/LAB-K4/template/rX/etc/frr/frr.conf">frr.conf</a> template.</li></ul></li><li>Start the lab as usual using <code class="cmd" title="Click to copy">kathara lstart</code></li></ol>
+<h2 id="42-useful-commands-in-vtysh">4.2 Useful commands in vtysh</h2>
+<p>On the terminal of any BGP router, you can start <code class="cmd" title="Click to copy">vtysh</code> to get detailed information from BGP deamon. The full documention is available on <a href="https://docs.frrouting.org/en/latest/bgp.html">https://docs.frrouting.org/en/latest/bgp.html</a> under the section <em>Displaying BGP Information</em>. The main commands are the following:</p>
+<ul><li><code class="cmd" title="Click to copy">show ip route</code>: routing tables (important)</li><li><code class="cmd" title="Click to copy">show ip bgp</code>: AS paths (important)</li><li><code class="cmd" title="Click to copy">show ip bgp summary</code> </li><li><code class="cmd" title="Click to copy">show bgp neighbors</code>: neighbors</li><li><code class="cmd" title="Click to copy">show ip bgp A.B.C.D</code> </li><li><code class="cmd" title="Click to copy">show bgp all</code></li><li><code class="cmd" title="Click to copy">show bgp all detail</code></li></ul>
+<h2 id="43-peerring-between-two-routers">4.3 Peerring between two routers</h2>
+<p>As preliminary step, study the <a href="../files/LAB-K4/bgp-simple-peering/041-kathara-lab_bgp-simple-peering.pdf">slides on BGP peering</a> and perfom the whole activity proposed in the slides.</p>
+<p>Now start a new lab in a new folder implementing the following topology:</p>
+<p class="fig"><img src="../files/LAB-K4/Figs/peering.drawio.png" alt="Net4" loading="lazy"></p>
+<p>with the following IP addressing plan.</p>
+<div class="scroll"><table class="md"><thead><tr><th>Interface</th><th>IP address/netmask</th></tr></thead><tbody><tr><td>h1-eth0</td><td>1.1.1.1/24</td></tr><tr><td>h2-eth0</td><td>3.3.3.1/24</td></tr><tr><td>r1-eth0</td><td>1.1.1.10/24</td></tr><tr><td>r1-eth1</td><td>2.2.2.10/24</td></tr><tr><td>r2-eth0</td><td>2.2.2.20/24</td></tr><tr><td>r2-eth1</td><td>3.3.3.20/24</td></tr></tbody></table></div>
+<p>Answer to the following questions:</p>
+<ol><li>Configure the proper name of the two ASs. Which file/s you modified?</li></ol>
+<div class="ans mono" data-id="q4-3-1"><label for="a-q4-3-1">4.3 · Question 1</label><textarea id="a-q4-3-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Start the lab. Check for both routers the routing tables with both <code>route</code> and <code class="cmd" title="Click to copy">ip route</code>. Are the obtained info equivalent?</li></ol>
+<div class="ans" data-id="q4-3-2"><label for="a-q4-3-2">4.3 · Question 2</label><textarea id="a-q4-3-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Looking at the <code>log</code> file of BGP, how often the KEEPALIVE message is sent among the routers?</li></ol>
+<div class="ans" data-id="q4-3-3"><label for="a-q4-3-3">4.3 · Question 3</label><textarea id="a-q4-3-3" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="4"><li>Instead of using <code>telnet</code>, use <code class="cmd" title="Click to copy">vtysh</code> to access the command line interface of <code>bgpd</code>. What you learn from the output of <code class="cmd" title="Click to copy">show ip bgp</code>? You can exit <code class="cmd" title="Click to copy">vtysh</code> by typing <code>exit</code>.</li></ol>
+<div class="ans" data-id="q4-3-4"><label for="a-q4-3-4">4.3 · Question 4</label><textarea id="a-q4-3-4" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="5"><li>What you learn from the output of <code class="cmd" title="Click to copy">show ip bgp  summary</code>?</li></ol>
+<div class="ans" data-id="q4-3-5"><label for="a-q4-3-5">4.3 · Question 5</label><textarea id="a-q4-3-5" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="6"><li>Try to ping <code>h2</code> from <code>h1</code>. Does it work? Why?</li></ol>
+<div class="ans" data-id="q4-3-6"><label for="a-q4-3-6">4.3 · Question 6</label><textarea id="a-q4-3-6" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="44-bgp-announcements-with-2-ass">4.4 BGP Announcements with 2 ASs</h2>
+<p>As preliminary step, study the <a href="../files/LAB-K4/bgp-announcement/042-kathara-lab_bgp-announcement.pdf">slides on BGP announcement</a> and perfom the whole activity proposed in the slides.</p>
+<p>Now start a new lab in a new folder implementing the following topology:</p>
+<p class="fig"><img src="../files/LAB-K4/Figs/peering.drawio.png" alt="Net4" loading="lazy"></p>
+<p>with the IP addressing plan of section 4.3.</p>
+<p>Answer to the following questions:</p>
+<ol><li>Report the output <code class="cmd" title="Click to copy">show ip route</code> within <code class="cmd" title="Click to copy">vtysh</code> and the output of <code>route</code> for each router. Is the information the same? If not, what are the differences?</li></ol>
+<div class="ans mono" data-id="q4-4-1"><label for="a-q4-4-1">4.4 · Question 1</label><textarea id="a-q4-4-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Try to ping <code>h2</code> from <code>h1</code>. Does it work? Why?</li></ol>
+<div class="ans" data-id="q4-4-2"><label for="a-q4-4-2">4.4 · Question 2</label><textarea id="a-q4-4-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Consider the log file of frr in each router. Report the line of the log with announcements sent from the router and the announcements received at the router.</li></ol>
+<div class="ans" data-id="q4-4-3"><label for="a-q4-4-3">4.4 · Question 3</label><textarea id="a-q4-4-3" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="4"><li>Report the AS paths in each router shown with <code class="cmd" title="Click to copy">show ip bgp</code>. Fill also the following table:</li></ol>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>AS path</th></tr></thead><tbody><tr><td>...</td><td>...</td></tr></tbody></table></div>
+<div class="ans mono" data-id="q4-4-4"><label for="a-q4-4-4">4.4 · Question 4</label><textarea id="a-q4-4-4" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="44-partial-solution">4.4 (Partial solution)</h2>
+<h3 id="r1-routing-tables-and-as-paths">r1 Routing tables and AS paths</h3>
+<div class="code"><pre><code>root@r1:/# ip route
+1.1.1.0/24 dev eth0 proto kernel scope link src 1.1.1.11 
+2.2.2.0/24 dev eth1 proto kernel scope link src 2.2.2.11 
+3.3.3.0/24 nhid 6 via 2.2.2.20 dev eth1 proto bgp metric 20 </code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Thus, router r1 is aware of the routes to reach the direct delivery networks and the routes to reach 3.3.3.0/24 through 2.2.2.10.</p>
+<div class="code"><pre><code>r1-frr# show ip bgp 
+BGP table version is 2, local router ID is 2.2.2.10, vrf id 0
+Default local pref 100, local AS 100
+...
+    Network          Next Hop            Metric LocPrf Weight Path
+ *&gt; 1.1.1.0/24       0.0.0.0                  0         32768 i
+ *&gt; 3.3.3.0/24       2.2.2.20                 0             0 200 i
+
+Displayed  2 routes and 2 total paths</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Thus, the AS path identified by BGP is: 3.3.3.0/24 AS200.</p>
+<h3 id="r2-routing-tables-and-as-paths">r2 Routing tables and AS paths</h3>
+<div class="code"><pre><code>root@r2:/# ip route
+1.1.1.0/24 nhid 6 via 2.2.2.10 dev eth0 proto bgp metric 20 
+2.2.2.0/24 dev eth0 proto kernel scope link src 2.2.2.20 
+3.3.3.0/24 dev eth1 proto kernel scope link src 3.3.3.20 </code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Thus, router r2 is aware of the routes to reach the direct delivery networks and the routes to reach 1.1.1.0/24 through 2.2.2.20.</p>
+<div class="code"><pre><code>r2-frr# show ip bgp
+BGP table version is 2, local router ID is 3.3.3.12, vrf id 0
+Default local pref 100, local AS 200
+...
+    Network          Next Hop            Metric LocPrf Weight Path
+ *&gt; 1.1.1.0/24       2.2.2.10                 0             0 100 i
+ *&gt; 3.3.3.0/24       0.0.0.0                  0         32768 i
+
+Displayed  2 routes and 2 total paths</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Thus, the AS path identified by BGP is: 1.1.1.0/24 AS100.</p>
+<h3 id="connectivity-h1-h2">Connectivity h1-&gt;h2</h3>
+<div class="code"><pre><code>root@h1:/# ping 3.3.3.1 -c 1
+PING 3.3.3.1 (3.3.3.1) 56(84) bytes of data.
+64 bytes from 3.3.3.1: icmp_seq=1 ttl=62 time=4.33 ms
+
+--- 3.3.3.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 4.332/4.332/4.332/0.000 ms
+root@h1:/# traceroute 3.3.3.1
+traceroute to 3.3.3.1 (3.3.3.1), 30 hops max, 60 byte packets
+ 1  1.1.1.10 (1.1.1.10)  1.018 ms  1.356 ms  1.555 ms
+ 2  2.2.2.20 (2.2.2.20)  2.034 ms  2.929 ms  3.251 ms
+ 3  3.3.3.1 (3.3.3.1)  3.593 ms  4.492 ms  4.719 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><code>ping</code> shows the connectivity between the two hosts and <code>traceroute</code> shows the router "entering" interfaces along the path.</p>
+<h3 id="connectivity-h2-h1">Connectivity h2-&gt;h1</h3>
+<div class="code"><pre><code>root@h2:/# ping 1.1.1.1 -c 1
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=62 time=3.41 ms
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 3.409/3.409/3.409/0.000 ms
+root@h2:/# traceroute 1.1.1.1
+traceroute to 1.1.1.1 (1.1.1.1), 30 hops max, 60 byte packets
+ 1  3.3.3.20 (3.3.3.20)  1.060 ms  1.451 ms  1.451 ms
+ 2  2.2.2.10 (2.2.2.10)  2.451 ms  4.864 ms  4.887 ms
+ 3  1.1.1.1 (1.1.1.1)  6.426 ms  6.721 ms  6.612 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><code>ping</code> shows the connectivity between the two hosts and <code>traceroute</code> shows the router "entering" interfaces along the path. Such interfaces are complementary with repect to the interfaces identified in the previous case.</p>
+<h2 id="45-bgp-announcements-with-a-linear-topology">4.5 BGP Announcements with a linear topology</h2>
+<p>Now start a new lab in a new folder implementing the following topology:</p>
+<p class="fig"><img src="../files/LAB-K4/Figs/peering3.drawio.png" alt="Net4" loading="lazy"></p>
+<p>with the IP addressing plan of section 4.3,  plus the following interfaces:</p>
+<div class="scroll"><table class="md"><thead><tr><th>Interface</th><th>IP address/netmask</th></tr></thead><tbody><tr><td>r2-eth2</td><td>4.4.4.20/24</td></tr><tr><td>r3-eth0</td><td>4.4.4.30/24</td></tr><tr><td>r3-eth1</td><td>5.5.5.30/24</td></tr><tr><td>h3-eth0</td><td>5.5.5.3/24</td></tr></tbody></table></div>
+<ol><li>Report the routes in each router shown with <code class="cmd" title="Click to copy">show ip route</code>. Are they correct? Why?</li></ol>
+<div class="ans mono" data-id="q4-5-1"><label for="a-q4-5-1">4.5 · Question 1</label><textarea id="a-q4-5-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Try to ping <code>h2</code> and <code>h3</code> from <code>h1</code>. Does it work? Why?</li></ol>
+<div class="ans" data-id="q4-5-2"><label for="a-q4-5-2">4.5 · Question 2</label><textarea id="a-q4-5-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Report the AS paths in each router shown with <code class="cmd" title="Click to copy">show ip bgp</code>. Fill also the following table:</li></ol>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>AS path</th></tr></thead><tbody><tr><td>...</td><td>...</td></tr></tbody></table></div>
+<div class="ans mono" data-id="q4-5-3"><label for="a-q4-5-3">4.5 · Question 3</label><textarea id="a-q4-5-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="46-optional-bgp-announcements-for-a-loop-topology">4.6 (Optional) BGP Announcements for a loop topology</h2>
+<p>Now start a new lab in a new folder implementing the following topology:</p>
+<p class="fig"><img src="../files/LAB-K4/Figs/peering4.drawio.png" alt="Net4" loading="lazy"></p>
+<ol><li>Configure all the IP addresses.</li></ol>
+<div class="ans mono" data-id="q4-6-1"><label for="a-q4-6-1">4.6 · Question 1</label><textarea id="a-q4-6-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Check if BGP is able to compute properly the routing tables.</li></ol>
+<div class="ans mono" data-id="q4-6-2"><label for="a-q4-6-2">4.6 · Question 2</label><textarea id="a-q4-6-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="3"><li>Report the routing tables with <code class="cmd" title="Click to copy">show ip route</code>. Is there any routing loop?</li></ol>
+<div class="ans mono" data-id="q4-6-3"><label for="a-q4-6-3">4.6 · Question 3</label><textarea id="a-q4-6-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="4"><li>Report the AS paths with <code class="cmd" title="Click to copy">show ip bgp</code>. Are all the paths considered.</li></ol>
+<div class="ans mono" data-id="q4-6-4"><label for="a-q4-6-4">4.6 · Question 4</label><textarea id="a-q4-6-4" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="5"><li>Comment about the capability of BGP of managing routing loops.</li></ol>
+<div class="ans" data-id="q4-6-5"><label for="a-q4-6-5">4.6 · Question 5</label><textarea id="a-q4-6-5" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="report">Report</h2>
+<p>Your report is what you write in the boxes on this lab's web page: there is no separate document to hand in. Answer each question in the box under it: paste command outputs as text, and add a picture where a figure is asked for (for example the topology figure with your notes, or a capture). Submit it at the end of the page by the deadline on the course website: until the deadline you can change it and submit it again as often as you like. You can ask for advice on it at the next Thursday lab, and you will discuss it at the oral exam.</p>
+<p><b>What if.</b> For each part, pick one thing you would change (an announcement, a link, an AS number) and say what you expect would happen, and why.</p>
+<div class="ans" data-id="whatif"><label for="a-whatif">What if</label><textarea id="a-whatif" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+</div>
+
+<section class="card feedback" id="feedback">
+<h2>Feedback on this lab</h2>
+<p>These answers are sent with your report but are <b>not part of it</b> and are not graded. They help us improve the lab for next year. Be frank.</p>
+<div class="ans" data-group="feedback" data-id="liked"><label for="f-liked">What did you like in this lab?</label><textarea id="f-liked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="worked"><label for="f-worked">What worked well for your learning? What helped you understand?</label><textarea id="f-worked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="improve"><label for="f-improve">What could be improved, and how?</label><textarea id="f-improve" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="hours"><label for="f-hours">How many hours did the lab take you in total (preparation, session and report)? A number is enough.</label><textarea id="f-hours" rows="2"></textarea><div class="pics"></div></div>
+</section>
+
+<section class="card send" id="send">
+<h2>Save and submit</h2>
+<p><span class="count"></span>. <span class="rstatus"></span></p>
+<p><button type="button" class="rbtn save-online secondary">Save online</button>
+<button type="button" class="rbtn submit">Submit the report</button></p>
+<p class="small">You can submit as many times as you like until <span class="deadline"></span>; each submission replaces the previous one, and you get a receipt by e-mail. <b>Save online</b> stores a draft without handing it in.</p>
+<p class="small"><button type="button" class="secondary download">Download a copy</button> <button type="button" class="secondary upload">Load a copy from a file</button> <button type="button" class="secondary print">Print or save as PDF</button></p>
+</section>
+
+<div class="rbar"><div class="wrap"><span class="count"></span> · <span class="rstatus"></span>
+<span class="rbar-b"><button type="button" class="rbtn save-online secondary">Save online</button> <button type="button" class="rbtn submit">Submit</button></span></div></div>
+<div id="flash" hidden></div>
+<script>window.LAB = {"id": "lab5-warmup", "title": "Lab 5, warm-up. BGP peering", "deadline": "2027-04-15T23:59:59+02:00", "endpoint": "", "ids": ["q4-3-1", "q4-3-2", "q4-3-3", "q4-3-4", "q4-3-5", "q4-3-6", "q4-4-1", "q4-4-2", "q4-4-3", "q4-4-4", "q4-5-1", "q4-5-2", "q4-5-3", "q4-6-1", "q4-6-2", "q4-6-3", "q4-6-4", "q4-6-5", "whatif"], "fb": ["liked", "worked", "improve", "hours"]};</script>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script><script src="../assets/lab.js"></script>
+</body></html>
