@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 2. Basic topology and static routing · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › Lab 2</p>
+<h1 class="labtitle">Lab 2. Basic topology and static routing <span class="dur big" title="Expected total work: preparation, lab session and report">about 5 hours</span></h1>
+<p class="meta">Week 2 · Thu 4 Mar, 11:00–13:00, Laboratorio Dijkstra · Michele Garetto · report due <b>Thu 18 Mar, 23:59</b></p>
+<nav class="jump"><a href="#report">Your report</a> <a href="#1-single-server-topology">1. Single server topology</a> <a href="#2-linear-topology">2. Linear topology</a> <a href="#3-routing-in-a-loop-topology">3. Routing in a loop topology</a> <a href="#3-routing-in-a-loop-topology-solution">3. Routing in a loop topology (solution)</a> <a href="#feedback">Feedback</a> <a href="#send">Submit</a></nav>
+
+<section class="card reportid" id="report">
+<h2>Your report</h2>
+<p>This page is the lab handout <em>and</em> your report: under each question there is a box for your answer. What you type is kept in this browser as you type. <b>Save online</b> keeps a copy on the course server, so you can continue on another computer; <b>Submit</b> hands the report in. You can change it and submit it again as often as you like until <b class="deadline">Thu 18 Mar, 23:59</b>: the last version you submit is your report.</p>
+<div class="idrow">
+<label>UniTo e-mail <input id="r-email" type="email" autocomplete="email" placeholder="name.surname@edu.unito.it"></label>
+<label>Report key <input id="r-key" type="password" autocomplete="current-password" placeholder="at least 6 characters"></label>
+<button type="button" class="secondary load-online">Load my saved report</button>
+</div>
+<p class="small">The first time you save, the key you write becomes yours for all the labs: use the same one every time, on every computer. It only protects your reports: do not reuse a password. Forgot it? Write to the lecturer.</p>
+<p class="offline-note small"><b>Online submission is not open yet.</b> Your answers are kept in this browser; use <em>Download a copy</em> at the end of the page to keep them safe.</p>
+<div id="conflict" class="adm important" hidden><p>This browser has changes you have not sent, and a different version was saved online on <b class="when"></b>. Which one do you want to keep?</p>
+<p><button type="button" class="use-online">Use the version saved online</button> <button type="button" class="secondary keep-local">Keep this browser's version</button></p></div>
+<p class="closed-note"><b>The deadline has passed.</b> This is the report as you last saved it; it can no longer be changed.</p>
+</section>
+
+<div class="handout">
+<h2 id="1-single-server-topology">1. Single server topology</h2>
+<p>In this lab, we will configure a topology in which router <code>r1</code> is connected to host <code>hb</code> on one interface and to host <code>ha</code> on the other interface.</p>
+<p class="fig"><img src="../files/LAB-K3/Figs/net3.drawio.png" alt="Net3" loading="lazy"></p>
+<p>Create a <code>lab.conf</code> file:</p>
+<div class="code"><pre><code>ha[0]=&quot;A&quot;
+ha[image]=&quot;kathara/base&quot;
+
+r1[0]=&quot;A&quot;
+r1[1]=&quot;B&quot;
+r1[image]=&quot;kathara/frr&quot;
+
+hb[0]=&quot;B&quot;
+hb[image]=&quot;kathara/base&quot;</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Note the use of the command <code>ha[image]=&quot;kathara/xx&quot;</code> to run the Docker image for a specific type of network device. <code>base</code> is for a user PC, while <code>frr</code> is for a router.</p>
+<ul><li>Q.: Run this lab. Look at the interfaces of each PC. What is missing? Could you ping the interface of hb from ha? Why?</li></ul>
+<div class="ans" data-id="q1-a"><label for="a-q1-a">1 · What is missing? Can ha ping hb?</label><textarea id="a-q1-a" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li>Q.: Suggest a proper IP address for the interfaces in the scenario. How many subnets are there? How can you assign IP interfaces and netmasks in order to minimize the amount of IP addresses used?</li></ul>
+<div class="ans" data-id="q1-b"><label for="a-q1-b">1 · Your addressing</label><textarea id="a-q1-b" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p>Add an IP address to the interfaces of each device. Do it by configuring the proper startup file. For instance, for <code>ha</code>, create a <code>ha.startup</code> file. Inside, put the command for adding an ip address and netmask to a given interface (say eth0):</p>
+<div class="code"><pre><code>ip address add (your ip address)/(your netmask) dev eth0</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Run the lab through <code class="cmd" title="Click to copy">kathara lstart</code> and test connectivity and performance</p>
+<ul><li><b>Q1.1</b> Through <code class="cmd" title="Click to copy">ip address</code>, report the IP address for all the interfaces (excluded the local loop).</li></ul>
+<div class="ans mono" data-id="q1-1"><label for="a-q1-1">Q1.1 · Addresses</label><textarea id="a-q1-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q1.2</b> Through <code class="cmd" title="Click to copy">ip route</code>, report the routing tables for <code>ha</code>, <code>hb</code> and <code>r1</code>.</li></ul>
+<div class="ans mono" data-id="q1-2"><label for="a-q1-2">Q1.2 · Routing tables</label><textarea id="a-q1-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q1.3</b> Report the three routing tables according to the following scheme:<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>...</td><td></td><td></td></tr></tbody></table></div></li></ul>
+<div class="ans mono" data-id="q1-3"><label for="a-q1-3">Q1.3 · The three routing tables</label><textarea id="a-q1-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q1.4</b> Through <code>ping</code> with a single ICMP packet, report the output of the connectivity test between: <code>ha-r1</code>, <code>hb-r1</code>, <code>ha-hb</code>. Is the network well configured? What is missing?</li></ul>
+<div class="ans mono" data-id="q1-4"><label for="a-q1-4">Q1.4 · Ping tests, and what is missing</label><textarea id="a-q1-4" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p>Implement the required changes. Restart the lab. Go again through Q1.1-1.4. Is the network properly configured now?</p>
+<ul><li><b>Q1.5</b> Through <code>traceroute</code>, report the output of the route <code>ha-&gt;hb</code> and of the route <code>hb-&gt;ha</code>. Are the same? Why?</li></ul>
+<div class="ans mono" data-id="q1-5"><label for="a-q1-5">Q1.5 · Traceroutes, after your changes</label><textarea id="a-q1-5" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h3 id="iperf3-overview">iPerf3 Overview</h3>
+<p><b>iPerf3</b> is an open-source tool for measuring maximum TCP, UDP, or SCTP bandwidth on IP networks, reporting throughput, loss, and jitter between two endpoints. <a href="https://iperf.fr">iperf</a></p>
+<h4 id="basic-usage-client-server-model">Basic Usage (Client-Server Model)</h4>
+<ul><li><b>Server</b>: <code class="cmd" title="Click to copy">iperf3 -s</code> (listens on port 5201).</li><li><b>Client</b>: <code class="cmd" title="Click to copy">iperf3 -c &lt;server_IP&gt;</code> (client-to-server, 10s test).</li><li><b>Reverse</b>: <code class="cmd" title="Click to copy">iperf3 -c &lt;server_IP&gt; -R</code> (server-to-client).</li><li><b>UDP</b>: Add <code>-u</code>; bandwidth <code>-b 10M</code>.</li></ul>
+<ul><li><b>Q1.6</b> Through <code class="cmd" title="Click to copy">iperf3</code>, report the average bandwidth between <code>ha</code> and <code>hb</code>. Recall that <code class="cmd" title="Click to copy">iperf3 -s</code> runs as server and <code class="cmd" title="Click to copy">iperf3 -c X.X.X.X</code> runs as client sending the traffic towards <code>X.X.X.X</code>. </li></ul>
+<div class="ans mono" data-id="q1-6"><label for="a-q1-6">Q1.6 · iperf3 bandwidth</label><textarea id="a-q1-6" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="2-linear-topology">2. Linear topology</h2>
+<p>Consider the topology below.</p>
+<p class="fig"><img src="../files/LAB-K3/Figs/net1.drawio.png" alt="Net1" loading="lazy"></p>
+<ul><li><b>Q2.1</b> Choose a proper addressing plan to minimize the waste of IP addresses, within the range 10.M.0.0/16, where M is your matricola modulo 100. Assume that at most 1000 hosts could be connected to each network <em>neta1</em> and <em>netbB</em>. Fill the following table.</li></ul>
+<div class="scroll"><table class="md"><thead><tr><th>Network</th><th>Network address</th></tr></thead><tbody><tr><td>neta1</td><td></td></tr><tr><td>net12</td><td></td></tr><tr><td>net2b</td><td></td></tr></tbody></table></div>
+<div class="scroll"><table class="md"><thead><tr><th>Interface</th><th>IP address/netmask</th></tr></thead><tbody><tr><td>ha</td><td></td></tr><tr><td>hb</td></tr><tr><td>r1a</td><td></td></tr><tr><td>r12</td><td></td></tr><tr><td>r21</td><td></td></tr><tr><td>r2b</td><td></td></tr></tbody></table></div>
+<div class="ans mono" data-id="q2-1"><label for="a-q2-1">Q2.1 · Addressing plan (fill in the tables)</label><textarea id="a-q2-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q2.2</b> Configure the routing tables for each device. Fill in the following table.</li></ul>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>...</td><td></td><td></td></tr></tbody></table></div>
+<div class="ans mono" data-id="q2-2"><label for="a-q2-2">Q2.2 · Routing tables</label><textarea id="a-q2-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p>Implement the scenario on Kathara by creating the necessary files. Run the scenario.</p>
+<ul><li><b>Q2.3</b> Show the routing path <code>ha-&gt;hb</code> and <code>hb-&gt;ha</code> through <code>traceroute</code>. Check that the implemented configuration is the one intended.</li></ul>
+<div class="ans mono" data-id="q2-3"><label for="a-q2-3">Q2.3 · Traceroutes</label><textarea id="a-q2-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q2.4</b> What is the routing algorithm running at r1 and r2? How can you answer this question? Find the appropriate commands.</li></ul>
+<div class="ans" data-id="q2-4"><label for="a-q2-4">Q2.4 · The routing algorithm at r1 and r2</label><textarea id="a-q2-4" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ul><li><b>Q2.5</b> Why is the routing problem solved in this way at r1 and r2? And how can the network example work, in this case? </li></ul>
+<div class="ans" data-id="q2-5"><label for="a-q2-5">Q2.5 · Why routing works this way here</label><textarea id="a-q2-5" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="3-routing-in-a-loop-topology">3. Routing in a loop topology</h2>
+<p>Consider the topology below.</p>
+<p class="fig"><img src="../files/LAB-K3/Figs/net2.drawio.png" alt="Net1" loading="lazy"></p>
+<p><b>Q3.1</b> Choose a proper addressing plan in order to minimize the waste of IP addresses, within the range M.0.0.0/8, where M is your matricola number modulo 100. Assume that at most 100 hosts could be connected to each network <em>neta1</em> and <em>net4b</em>. All the links between two routers are point-to-point. Fill the following table.</p>
+<div class="scroll"><table class="md"><thead><tr><th>Network</th><th>Network address</th></tr></thead><tbody><tr><td>neta1</td><td></td></tr><tr><td>net12</td><td></td></tr><tr><td>net24</td><td></td></tr><tr><td>net13</td><td></td></tr><tr><td>net34</td><td></td></tr><tr><td>net4b</td><td></td></tr></tbody></table></div>
+<div class="scroll"><table class="md"><thead><tr><th>Interface</th><th>IP address/netmask</th></tr></thead><tbody><tr><td>ha</td><td></td></tr><tr><td>hb</td><td></td></tr><tr><td>r1a</td><td></td></tr><tr><td>r12</td><td></td></tr><tr><td>r13</td><td></td></tr><tr><td>r21</td><td></td></tr><tr><td>r24</td><td></td></tr><tr><td>r31</td><td></td></tr><tr><td>r34</td><td></td></tr><tr><td>r42</td><td></td></tr><tr><td>r43</td><td></td></tr><tr><td>r4b</td><td></td></tr></tbody></table></div>
+<div class="ans mono" data-id="q3-1"><label for="a-q3-1">Q3.1 · Addressing plan (fill in the tables)</label><textarea id="a-q3-1" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p><b>Q3.2</b> Configure the routing tables for each device such that <em>the traffic follow a clockwise direction within the loop</em> inside the topology. Fill the following table.</p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>...</td><td></td><td></td></tr></tbody></table></div>
+<div class="ans mono" data-id="q3-2"><label for="a-q3-2">Q3.2 · Clockwise routing tables</label><textarea id="a-q3-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p><b>Q3.3</b> Show the output of <code class="cmd" title="Click to copy">ping </code> with a single ICMP packet from <code>ha</code> to <code>hb</code> and vice versa.</p>
+<div class="ans mono" data-id="q3-3"><label for="a-q3-3">Q3.3 · Ping</label><textarea id="a-q3-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p><b>Q3.4</b> Show the output of <code>traceroute</code> for path <code>ha-&gt;hb</code> and for path <code>hb-&gt;ha</code>.</p>
+<div class="ans mono" data-id="q3-4"><label for="a-q3-4">Q3.4 · Traceroutes</label><textarea id="a-q3-4" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p><b>Q3.5</b> (Optional) Show a routing table (as similar as possible to <b>Q3.2</b>) that would lead to a routing loop. For which destination IPs a routing loop will occur?</p>
+<div class="ans mono" data-id="q3-5"><label for="a-q3-5">Q3.5 · (Optional) A table with a routing loop</label><textarea id="a-q3-5" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<p><b>Q3.6</b> (Optional) Configure the routing table as in Q3.5 and show the effect of a routing loop using <code>ping</code> and <code>traceroute</code>.</p>
+<div class="ans mono" data-id="q3-6"><label for="a-q3-6">Q3.6 · (Optional) The loop in action</label><textarea id="a-q3-6" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="report">Report</h2>
+<p>Your report is what you write in the boxes on this lab's web page: there is no separate document to hand in. Answer each question in the box under it: paste command outputs as text, and add a picture where a figure is asked for (for example the topology figure with your notes, or a capture). Submit it at the end of the page by the deadline on the course website: until the deadline you can change it and submit it again as often as you like. You can ask for advice on it at the next Thursday lab, and you will discuss it at the oral exam.</p>
+<p><b>What if.</b> For each part, pick one thing you would change (an address, a netmask, a route) and say what you expect would happen, and why.</p>
+<div class="ans" data-id="whatif"><label for="a-whatif">What if</label><textarea id="a-whatif" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="3-routing-in-a-loop-topology-solution">3. Routing in a loop topology (solution)</h2>
+<p>The network configuraton in `<code>lab.conf</code>` is the following:</p>
+<div class="code"><pre><code>ha[0]=&quot;neta1&quot;
+ha[image]=&quot;kathara/base&quot;
+
+hb[0]=&quot;net4b&quot;
+hb[image]=&quot;kathara/base&quot;
+
+r1[0]=&quot;neta1&quot;
+r1[1]=&quot;net12&quot;
+r1[2]=&quot;net13&quot;
+r1[image]=&quot;kathara/frr&quot;
+
+r2[0]=&quot;net12&quot;
+r2[1]=&quot;net24&quot;
+r2[image]=&quot;kathara/frr&quot;
+
+r3[0]=&quot;net13&quot;
+r3[1]=&quot;net34&quot;
+r3[image]=&quot;kathara/frr&quot;
+
+r4[0]=&quot;net4b&quot;
+r4[1]=&quot;net24&quot;
+r4[2]=&quot;net34&quot;
+r4[image]=&quot;kathara/frr&quot;</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Q3.1</b></p>
+<p>Assume matricola 123410, then M=10</p>
+<div class="scroll"><table class="md"><thead><tr><th>Network</th><th>Network address</th></tr></thead><tbody><tr><td>neta1</td><td>10.0.0.0/25</td></tr><tr><td>net12</td><td>10.0.1.0/30</td></tr><tr><td>net24</td><td>10.0.1.8/30</td></tr><tr><td>net13</td><td>10.0.1.4/30</td></tr><tr><td>net34</td><td>10.0.1.12/30</td></tr><tr><td>net4b</td><td>10.0.0.128/25</td></tr></tbody></table></div>
+<div class="scroll"><table class="md"><thead><tr><th>Interface</th><th>IP address/netmask</th></tr></thead><tbody><tr><td>ha</td><td>10.0.0.1/25</td></tr><tr><td>hb</td><td>10.0.0.129/25</td></tr><tr><td>r1a</td><td>10.0.0.8/25</td></tr><tr><td>r12</td><td>10.0.1.1/30</td></tr><tr><td>r13</td><td>10.0.1.5/30</td></tr><tr><td>r21</td><td>10.0.1.2/30</td></tr><tr><td>r24</td><td>10.0.1.9/30</td></tr><tr><td>r31</td><td>10.0.1.6/30</td></tr><tr><td>r34</td><td>10.0.1.13/30</td></tr><tr><td>r42</td><td>10.0.1.10/30</td></tr><tr><td>r43</td><td>10.0.1.14/30</td></tr><tr><td>r4b</td><td>10.0.0.136/30</td></tr></tbody></table></div>
+<p><b>Q3.2</b></p>
+<p>We report the routing tables and the startup configuration file for each device. Note that it is enough to set the IP address of each network interface to get automatically the route entry for the corresponding network.</p>
+<p><b>Host ha</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.0.0/25</td><td>*</td><td>eth0</td></tr><tr><td>default/0</td><td>10.0.0.8</td><td>eth0</td></tr></tbody></table></div>
+<p>ha.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.0.1/25 dev eth0
+
+ip route add default via 10.0.0.8 dev eth0</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Host hb</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.0.128/25</td><td>*</td><td>eth0</td></tr><tr><td>default/0</td><td>10.0.0.136</td><td>eth0</td></tr></tbody></table></div>
+<p>hb.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.0.129/25 dev eth0
+
+ip route add default via 10.0.0.136 dev eth0</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Router r1</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.0.0/25</td><td>*</td><td>eth0</td></tr><tr><td>10.0.1.0/30</td><td>*</td><td>eth1</td></tr><tr><td>10.0.1.4/30</td><td>*</td><td>eth2</td></tr><tr><td>default/0</td><td>10.0.1.2</td><td>eth1</td></tr></tbody></table></div>
+<p>r1.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.0.8/25 dev eth0
+ip address add 10.0.1.1/30 dev eth1
+ip address add 10.0.1.5/30 dev eth2
+
+ip route add default via 10.0.1.2</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Router r2</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.1.0/30</td><td>*</td><td>eth0</td></tr><tr><td>10.0.1.8/30</td><td>*</td><td>eth1</td></tr><tr><td>10.0.0.0/25</td><td>10.0.1.1</td><td>eth0</td></tr><tr><td>default/0</td><td>10.0.1.10</td><td>eth1</td></tr></tbody></table></div>
+<p>r2.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.1.2/30 dev eth0
+ip address add 10.0.1.9/30 dev eth1
+
+ip route add 10.0.0.0/25 via 10.0.1.1
+ip route add default via 10.0.1.10</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Router r3</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.1.4/30</td><td>*</td><td>eth0</td></tr><tr><td>10.0.1.12/30</td><td>*</td><td>eth1</td></tr><tr><td>10.0.0.128/25</td><td>10.0.1.14</td><td>eth1</td></tr><tr><td>default/0</td><td>10.0.1.5</td><td>eth0</td></tr></tbody></table></div>
+<p>r3.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.1.6/30 dev eth0
+ip address add 10.0.1.13/30 dev eth1
+
+ip route add 10.0.0.128/25 via 10.0.1.14
+ip route add default via 10.0.1.5</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Router r4</b></p>
+<div class="scroll"><table class="md"><thead><tr><th>Network prefix</th><th>Gateway</th><th>Interface</th></tr></thead><tbody><tr><td>10.0.0.128/25</td><td>*</td><td>eth0</td></tr><tr><td>10.0.1.8/30</td><td>*</td><td>eth1</td></tr><tr><td>10.0.1.12/30</td><td>*</td><td>eth2</td></tr><tr><td>10.0.0.0/25</td><td>10.0.1.13</td><td>eth2</td></tr></tbody></table></div>
+<p>r4.startup:</p>
+<div class="code"><pre><code>ip address add 10.0.0.136/25 dev eth0
+ip address add 10.0.1.10/30 dev eth1
+ip address add 10.0.1.14/30 dev eth2
+
+ip route add 10.0.0.0/25 via 10.0.1.13</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Q3.3</b></p>
+<p>The ``<code>ping</code>`<code> command highlights a 3 hops between </code><code>ha</code><code> and </code><code>hb</code>` since the TTL is 61 (i.e., 64-3).</p>
+<div class="code"><pre><code>root@ha:/# ping 10.0.0.129 -c 1
+PING 10.0.0.129 (10.0.0.129) 56(84) bytes of data.
+64 bytes from 10.0.0.129: icmp_seq=1 ttl=61 time=5.60 ms
+
+--- 10.0.0.129 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 5.597/5.597/5.597/0.000 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<div class="code"><pre><code>root@hb:/# ping 10.0.0.1 -c 1
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=61 time=3.70 ms
+
+--- 10.0.0.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 3.697/3.697/3.697/0.000 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p><b>Q3.4</b></p>
+<div class="code"><pre><code>root@hb:/# traceroute  10.0.0.1 
+traceroute to 10.0.0.1 (10.0.0.1), 30 hops max, 60 byte packets
+ 1  10.0.0.136 (10.0.0.136)  1.735 ms  2.533 ms  3.039 ms
+ 2  10.0.1.13 (10.0.1.13)  4.708 ms  5.022 ms  5.597 ms
+ 3  10.0.1.1 (10.0.1.1)  7.270 ms  7.675 ms  8.134 ms
+ 4  10.0.0.1 (10.0.0.1)  8.375 ms  8.737 ms  9.540 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<div class="code"><pre><code> root@ha:/# traceroute 10.0.0.129 
+traceroute to 10.0.0.129 (10.0.0.129), 30 hops max, 60 byte packets
+ 1  10.0.0.8 (10.0.0.8)  1.365 ms  1.682 ms  2.138 ms
+ 2  10.0.1.2 (10.0.1.2)  3.517 ms  3.991 ms  4.427 ms
+ 3  10.0.1.14 (10.0.1.14)  5.024 ms  5.171 ms  5.532 ms
+ 4  10.0.0.129 (10.0.0.129)  7.220 ms  7.751 ms  8.281 ms</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+</div>
+
+<section class="card feedback" id="feedback">
+<h2>Feedback on this lab</h2>
+<p>These answers are sent with your report but are <b>not part of it</b> and are not graded. They help us improve the lab for next year. Be frank.</p>
+<div class="ans" data-group="feedback" data-id="liked"><label for="f-liked">What did you like in this lab?</label><textarea id="f-liked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="worked"><label for="f-worked">What worked well for your learning? What helped you understand?</label><textarea id="f-worked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="improve"><label for="f-improve">What could be improved, and how?</label><textarea id="f-improve" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="hours"><label for="f-hours">How many hours did the lab take you in total (preparation, session and report)? A number is enough.</label><textarea id="f-hours" rows="2"></textarea><div class="pics"></div></div>
+</section>
+
+<section class="card send" id="send">
+<h2>Save and submit</h2>
+<p><span class="count"></span>. <span class="rstatus"></span></p>
+<p><button type="button" class="rbtn save-online secondary">Save online</button>
+<button type="button" class="rbtn submit">Submit the report</button></p>
+<p class="small">You can submit as many times as you like until <span class="deadline"></span>; each submission replaces the previous one, and you get a receipt by e-mail. <b>Save online</b> stores a draft without handing it in.</p>
+<p class="small"><button type="button" class="secondary download">Download a copy</button> <button type="button" class="secondary upload">Load a copy from a file</button> <button type="button" class="secondary print">Print or save as PDF</button></p>
+</section>
+
+<div class="rbar"><div class="wrap"><span class="count"></span> · <span class="rstatus"></span>
+<span class="rbar-b"><button type="button" class="rbtn save-online secondary">Save online</button> <button type="button" class="rbtn submit">Submit</button></span></div></div>
+<div id="flash" hidden></div>
+<script>window.LAB = {"id": "lab2", "title": "Lab 2. Basic topology and static routing", "deadline": "2027-03-18T23:59:59+01:00", "endpoint": "", "ids": ["q1-a", "q1-b", "q1-1", "q1-2", "q1-3", "q1-4", "q1-5", "q1-6", "q2-1", "q2-2", "q2-3", "q2-4", "q2-5", "q3-1", "q3-2", "q3-3", "q3-4", "q3-5", "q3-6", "whatif"], "fb": ["liked", "worked", "improve", "hours"]};</script>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script><script src="../assets/lab.js"></script>
+</body></html>

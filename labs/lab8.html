@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 8. Two-level load balancing for a web service · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › Lab 8</p>
+<h1 class="labtitle">Lab 8. Two-level load balancing for a web service <span class="dur big" title="Expected total work: preparation, lab session and report">about 3.5 hours</span></h1>
+<p class="meta">Week 9 · Thu 29 Apr, 11:00–13:00, Laboratorio Dijkstra · Michele Garetto · report due <b>Thu 13 May, 23:59</b></p>
+<nav class="jump"><a href="#report">Your report</a> <a href="#51-lab-setup">5.1 Lab setup</a> <a href="#51-basic-questions">5.1 Basic questions</a> <a href="#52-test-load-balancing">5.2 Test load balancing</a> <a href="#53-sniff-dns-traffic">5.3 Sniff DNS traffic</a> <a href="#54-optional-experiments-with-machine-failures">5.4 (Optional) Experiments with machine failures:</a> <a href="#feedback">Feedback</a> <a href="#send">Submit</a></nav>
+
+<section class="card reportid" id="report">
+<h2>Your report</h2>
+<p>This page is the lab handout <em>and</em> your report: under each question there is a box for your answer. What you type is kept in this browser as you type. <b>Save online</b> keeps a copy on the course server, so you can continue on another computer; <b>Submit</b> hands the report in. You can change it and submit it again as often as you like until <b class="deadline">Thu 13 May, 23:59</b>: the last version you submit is your report.</p>
+<div class="idrow">
+<label>UniTo e-mail <input id="r-email" type="email" autocomplete="email" placeholder="name.surname@edu.unito.it"></label>
+<label>Report key <input id="r-key" type="password" autocomplete="current-password" placeholder="at least 6 characters"></label>
+<button type="button" class="secondary load-online">Load my saved report</button>
+</div>
+<p class="small">The first time you save, the key you write becomes yours for all the labs: use the same one every time, on every computer. It only protects your reports: do not reuse a password. Forgot it? Write to the lecturer.</p>
+<p class="offline-note small"><b>Online submission is not open yet.</b> Your answers are kept in this browser; use <em>Download a copy</em> at the end of the page to keep them safe.</p>
+<div id="conflict" class="adm important" hidden><p>This browser has changes you have not sent, and a different version was saved online on <b class="when"></b>. Which one do you want to keep?</p>
+<p><button type="button" class="use-online">Use the version saved online</button> <button type="button" class="secondary keep-local">Keep this browser's version</button></p></div>
+<p class="closed-note"><b>The deadline has passed.</b> This is the report as you last saved it; it can no longer be changed.</p>
+</section>
+
+<div class="handout">
+<h2 id="51-lab-setup">5.1 Lab setup</h2>
+<p>We will consider the network scenario illustrated in the following Figure:</p>
+<p class="fig"><img src="../files/LAB-K7/Figs/LABK7.png" alt="Net4" loading="lazy"></p>
+<p>Download and unzip the folder containing the lab setup: kathara-lab_two-levels-load-balancing.zip and familiarize youself with the main configuration files.</p>
+<h2 id="51-basic-questions">5.1 Basic questions</h2>
+<p>Answer the following questions:</p>
+<ol><li>Which file contains the basic configuration allowing the first level of load balancing (by DNS). Why does it work?</li></ol>
+<div class="ans" data-id="q5-1-1"><label for="a-q5-1-1">5.1 · Question 1</label><textarea id="a-q5-1-1" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Which file contains the basic configuration allowing the second level of load balancing (layer-4 load balancing). How does it work?</li></ol>
+<div class="ans" data-id="q5-1-2"><label for="a-q5-1-2">5.1 · Question 2</label><textarea id="a-q5-1-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="52-test-load-balancing">5.2 Test load balancing</h2>
+<p>Type <code class="cmd" title="Click to copy">links www.uniroma3.it</code> on the client to experiment load balancing. Try reloading the page several times with CTRL-R. What happens? Why? Try closing and launching links several times. Ask an AI to write a python script to compute the distribution of server used. Put the script in the shared folder to access it on the client. Run the script to verify an almost uniform distribution (25% for each server) with large enough number of servers.</p>
+<div class="ans mono" data-id="q5-2"><label for="a-q5-2">5.2 · What happens when you reload, and why; your script and the distribution it measures</label><textarea id="a-q5-2" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="53-sniff-dns-traffic">5.3 Sniff DNS traffic</h2>
+<p>Use <code class="cmd" title="Click to copy">rndc flush</code> the clean the cache on ldns. Connect a wireshark device to collision domain D. Open any browser on the host machine on localhost:3000, sniff eth1, launch links on the client and identify on the packet trace the recursive operation of DNS. Isolate in the proper packet the bytes containing the IP address 22.2.2.2</p>
+<div class="ans mono" data-id="q5-3"><label for="a-q5-3">5.3 · The recursive DNS resolution in the trace, and the bytes with 22.2.2.2 (a screenshot is welcome)</label><textarea id="a-q5-3" rows="7" placeholder="Paste outputs, configuration lines or logs here, as text." spellcheck="false"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="54-optional-experiments-with-machine-failures">5.4 (Optional) Experiments with machine failures:</h2>
+<ol><li>Emulate failure of ws3 (using <code class="cmd" title="Click to copy">ip link set eth0 down</code>). Try fetching <code>www.uniroma3.it</code> several times from the client, possibly using the automated script suggested in 5.2. What do you expect to happen? Why?</li></ol>
+<div class="ans" data-id="q5-4-1"><label for="a-q5-4-1">5.4 · Question 1</label><textarea id="a-q5-4-1" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<ol start="2"><li>Emulate failure of load balancer lb1 (using <code class="cmd" title="Click to copy">ip link set eth0 down</code>) and remove the corresponding DNS record in dnsu3. Try fetching several times <code>www.uniroma3.it</code> from the client. What do you expect to happen? Why?</li></ol>
+<div class="ans" data-id="q5-4-2"><label for="a-q5-4-2">5.4 · Question 2</label><textarea id="a-q5-4-2" rows="5" placeholder="Your answer." spellcheck="true"></textarea><div class="pics"></div><div class="tools"><button type="button" class="addpic secondary">Add a picture</button><span class="hint">or paste one (Ctrl-V) into the box</span></div></div>
+<h2 id="report">Report</h2>
+<p>Your report is what you write in the boxes on this lab's web page: there is no separate document to hand in. Answer each question in the box under it: paste command outputs as text, and add a picture where a figure is asked for (for example the topology figure with your notes, or a capture). Submit it at the end of the page within 2 weeks of the lab: until the deadline you can change it and submit it again as often as you like. You can ask for advice on it at the next Thursday lab, and you will discuss it at the oral exam.</p>
+</div>
+
+<section class="card feedback" id="feedback">
+<h2>Feedback on this lab</h2>
+<p>These answers are sent with your report but are <b>not part of it</b> and are not graded. They help us improve the lab for next year. Be frank.</p>
+<div class="ans" data-group="feedback" data-id="liked"><label for="f-liked">What did you like in this lab?</label><textarea id="f-liked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="worked"><label for="f-worked">What worked well for your learning? What helped you understand?</label><textarea id="f-worked" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="improve"><label for="f-improve">What could be improved, and how?</label><textarea id="f-improve" rows="3"></textarea><div class="pics"></div></div><div class="ans" data-group="feedback" data-id="hours"><label for="f-hours">How many hours did the lab take you in total (preparation, session and report)? A number is enough.</label><textarea id="f-hours" rows="2"></textarea><div class="pics"></div></div>
+</section>
+
+<section class="card send" id="send">
+<h2>Save and submit</h2>
+<p><span class="count"></span>. <span class="rstatus"></span></p>
+<p><button type="button" class="rbtn save-online secondary">Save online</button>
+<button type="button" class="rbtn submit">Submit the report</button></p>
+<p class="small">You can submit as many times as you like until <span class="deadline"></span>; each submission replaces the previous one, and you get a receipt by e-mail. <b>Save online</b> stores a draft without handing it in.</p>
+<p class="small"><button type="button" class="secondary download">Download a copy</button> <button type="button" class="secondary upload">Load a copy from a file</button> <button type="button" class="secondary print">Print or save as PDF</button></p>
+</section>
+
+<div class="rbar"><div class="wrap"><span class="count"></span> · <span class="rstatus"></span>
+<span class="rbar-b"><button type="button" class="rbtn save-online secondary">Save online</button> <button type="button" class="rbtn submit">Submit</button></span></div></div>
+<div id="flash" hidden></div>
+<script>window.LAB = {"id": "lab8", "title": "Lab 8. Two-level load balancing for a web service", "deadline": "2027-05-13T23:59:59+02:00", "endpoint": "", "ids": ["q5-1-1", "q5-1-2", "q5-2", "q5-3", "q5-4-1", "q5-4-2"], "fb": ["liked", "worked", "improve", "hours"]};</script>
+
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script><script src="../assets/lab.js"></script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 9 how-to: reading a qlog plot · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › <a href="lab9.html">Lab 9</a> › How-to</p>
+<h1>Lab 9 how-to: reading a qlog plot</h1>
+<div class="handout"><p>This used to be a slide of the W10 lesson (<a href="../files/LAB-CongestionControl/how-to-slides.pdf">how-to-slides.pdf</a>); the lesson keeps the ideas (bandwidth-delay product, Reno, CUBIC, BBR, bufferbloat, fairness, QUIC).</p>
+<ul><li><b>qlog</b> is a structured JSON log of QUIC events: packets sent, received and lost, and metrics as they change (congestion window, bytes in flight, smoothed RTT). Every client and server in this lab writes one.</li><li><code>src/qlog_parser.py FILE.qlog -d</code> summarizes one log; <code>src/plot_congestion.py DIR --dir [-f FIELD]</code> plots cwnd and bytes in flight (or another field, such as <code>delivery_rate</code>) over time for every log in a folder.</li><li>How to read the cwnd curve: slow start is an exponential rise; a loss is a drop; congestion avoidance is a straight line for Reno and a cubic curve (concave, then flat, then convex) for CUBIC.</li><li>Always compare bytes in flight with the bandwidth-delay product of the bottleneck: below it the link is idle part of the time, above it the excess sits in the router's buffer.</li><li>Before each run, sketch the plot you expect. Then compare.</li></ul></div>
+<p><a href="lab9.html">Back to the lab and your report</a></p>
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script>
+</body></html>

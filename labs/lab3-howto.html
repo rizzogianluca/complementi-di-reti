@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 3 how-to: FRRouting and RIP in practice · Complementi di Reti 2026/27</title>
+<meta name="claude:search" content="Course website for an advanced computer networks course: calendar of lessons and labs, slides in PDF and PPTX, lab report deadlines, prerequisites with self-check quizzes, and exam rules. Looks like a university course site with a dark top bar and week-by-week cards.">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span>Complementi di Reti</span> <small>2026/27</small></a>
+<nav><a href="../index.html">Home</a><a href="../calendar.html">Calendar</a><a href="../lessons.html">Lessons and slides</a><a href="../labs.html" class=on>Labs and reports</a><a href="../prerequisites.html">Prerequisites and quizzes</a><a href="../exam.html">Exam</a></nav></div></header>
+<main class="wrap">
+
+<p class="small crumbs"><a href="../labs.html">Labs and reports</a> › <a href="lab3.html">Lab 3</a> › How-to</p>
+<h1>Lab 3 how-to: FRRouting and RIP in practice</h1>
+<div class="handout"><p>This page collects the <b>commands and configuration files</b> you need in Lab 3. They used to be in the FRR and RIP theory slides; the slides now keep only the ideas (zebra and one daemon per protocol, RIB and FIB, administrative distance, count to infinity and its fixes, RIP timers and messages). Read this page before the lab and keep it open while you work.</p>
+<p>The original slides are in <a href="../files/LAB-RIP/how-to-slides.pdf">how-to-slides.pdf</a>: pages 1–12 are FRR, pages 13–38 are a RIP walk-through on a different network from the lab's, with sample outputs of every command below. The two slides on how to inject a default route into RIP are left out: that is your design task in Part 3.</p>
+<div class="adm note"><span class="adm-t">Note</span><p>Everything here is typed <b>inside a router</b> (a shell, or <code class="cmd" title="Click to copy">vtysh</code>), so it is the same on the command line and in KaaS. Only starting and stopping the lab differ: see the lab's README.</p></div>
+<h2 id="1-how-frr-is-laid-out-in-a-router">1. How FRR is laid out in a router</h2>
+<div class="scroll"><table class="md"><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody><tr><td><code>/etc/frr/daemons</code></td><td>which daemons start: <code>zebra</code> always, plus e.g. <code>ripd=yes</code>, <code>ospfd=yes</code>, <code>bgpd=yes</code>; everything else <code>=no</code></td></tr><tr><td><code>/etc/frr/frr.conf</code></td><td>the configuration of all daemons, in one file (the labs use this single file; <code>service integrated-vtysh-config</code> in <code>/etc/frr/vtysh.conf</code> selects it, while with <code>no service integrated-vtysh-config</code> each daemon would have its own file)</td></tr><tr><td><code>/var/log/frr/frr.log</code></td><td>the log, if <code>frr.conf</code> has <code>log file /var/log/frr/frr.log</code></td></tr></tbody></table></div>
+<p>In a Kathará lab you provide both files by putting them in the device folder, <code>LAB/r1/etc/frr/daemons</code> and <code>LAB/r1/etc/frr/frr.conf</code>: they are copied into r1 at start-up. Start FRR at the end of the startup file:</p>
+<div class="code"><pre><code>systemctl start frr</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<p>Without it, nothing routes: <code class="cmd" title="Click to copy">ip route</code> shows only the connected subnets. You can also start it by hand in a running router with the same command.</p>
+<h2 id="2-vtysh-frrs-shell">2. vtysh, FRR's shell</h2>
+<p><code class="cmd" title="Click to copy">vtysh</code> opens one shell for all daemons (no password in the lab). Press <code>?</code> at any prompt to list what you can type there; Tab completes.</p>
+<div class="code"><pre><code>root@r1:~$ vtysh
+r1# show ip route                  # exec mode: look
+r1# configure terminal             # config mode: change
+r1(config)# router rip
+r1(config-router)# ...             # protocol lines
+r1(config-router)# exit
+r1(config)# interface eth0
+r1(config-if)# ...                 # interface lines
+r1(config-if)# end                 # back to exec mode
+r1# write memory                   # save the running configuration to frr.conf
+r1# exit                           # back to the Linux shell</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<ul><li><code class="cmd" title="Click to copy">show running-config</code> prints the configuration that is active now.</li><li>The configuration language is <em>operational</em>: a command changes the running state. To undo a line, type it again with <code>no</code> in front (<code>no network 100.1.0.0/16</code>).</li><li>Editing <code>frr.conf</code> with a text editor on a running router changes nothing until FRR restarts (<code class="cmd" title="Click to copy">systemctl restart frr</code>, or <code class="cmd" title="Click to copy">kathara lrestart</code>).</li><li>One command from the Linux shell, without entering vtysh: <code class="cmd" title="Click to copy">vtysh -c &quot;show ip rip&quot;</code>.</li></ul>
+<h2 id="3-reading-show-ip-route">3. Reading <code class="cmd" title="Click to copy">show ip route</code></h2>
+<div class="code"><pre><code>r1# show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP, O - OSPF, B - BGP, ...
+       &gt; - selected route, * - FIB route
+R&gt;* 100.0.0.0/24 [120/3] via 200.0.0.1, eth0, weight 1, 00:01:32
+C&gt;* 200.0.0.0/30 is directly connected, eth0, 00:01:33</code></pre><button type="button" class="copy" title="Copy to the clipboard">Copy</button></div>
+<ul><li>First letter: who supplied the route (C connected, S static, R RIP, O OSPF, B BGP, K added with <code class="cmd" title="Click to copy">ip route</code> outside FRR).</li><li><code>&gt;</code>: the best route for that prefix in the RIB. <code>*</code>: installed in the kernel FIB.</li><li><code>[120/3]</code>: administrative distance / metric. For RIP, the metric is the hop count.</li><li>Compare with <code class="cmd" title="Click to copy">ip route</code> in the Linux shell: the kernel FIB, where FRR's routes appear as <code>proto rip</code>.</li></ul>
+<h2 id="4-rip-lines">4. RIP lines</h2>
+<p>Under <code>router rip</code> in <code>frr.conf</code> or in vtysh:</p>
+<div class="scroll"><table class="md"><thead><tr><th>Line</th><th>Effect</th></tr></thead><tbody><tr><td><code>network PREFIX</code></td><td>run RIP on every interface whose address falls in PREFIX: send and listen to RIP there, and advertise its subnet</td></tr><tr><td><code>network IFNAME</code></td><td>the same, for one interface by name</td></tr><tr><td><code>passive-interface IFNAME</code></td><td>advertise that subnet, but send no RIP messages on it</td></tr><tr><td><code>redistribute connected</code></td><td>also advertise connected subnets on interfaces where RIP does not run</td></tr><tr><td><code>redistribute static</code></td><td>also advertise static routes of this router</td></tr><tr><td><code>timers basic UPDATE TIMEOUT GARBAGE</code></td><td>change the timers (defaults 30 180 120 s)</td></tr></tbody></table></div>
+<p>Under <code>interface IFNAME</code>: <code>no ip rip split-horizon</code> turns split horizon off, <code class="cmd" title="Click to copy">ip rip split-horizon poisoned-reverse</code> turns poisoned reverse on.</p>
+<p>Static routes can be added from Linux (<code class="cmd" title="Click to copy">ip route add 100.1.0.0/16 via 100.2.0.1</code>, <code class="cmd" title="Click to copy">ip route add default via 100.2.0.2</code>) or in FRR config mode (<code class="cmd" title="Click to copy">ip route 100.1.0.0/16 100.2.0.1</code>). The FRR form shows up as <code>S</code> in <code class="cmd" title="Click to copy">show ip route</code> and can be redistributed.</p>
+<h2 id="5-looking-at-rip">5. Looking at RIP</h2>
+<div class="scroll"><table class="md"><thead><tr><th>Where</th><th>Command</th><th>What it shows</th></tr></thead><tbody><tr><td>vtysh</td><td><code class="cmd" title="Click to copy">show ip rip</code></td><td>RIP's table: network, next hop, metric, from whom, age (the timeout counts down from 180 s)</td></tr><tr><td>vtysh</td><td><code class="cmd" title="Click to copy">show ip rip status</code></td><td>timers, interfaces running RIP, neighbours and when they last sent</td></tr><tr><td>vtysh</td><td><code class="cmd" title="Click to copy">show ip route rip</code>, <code class="cmd" title="Click to copy">show ip route PREFIX</code></td><td>RIP routes in the RIB; the route to one prefix and where it comes from</td></tr><tr><td>router</td><td><code class="cmd" title="Click to copy">tcpdump -tenni ethX -v udp port 520</code></td><td>RIP messages: source, multicast 224.0.0.9, the routes and metrics they carry</td></tr><tr><td>router</td><td><code class="cmd" title="Click to copy">ip link set ethX down</code> / <code>up</code></td><td>fail or restore an interface</td></tr><tr><td>host</td><td><code class="cmd" title="Click to copy">ping -D -i 0.2 IP</code>, <code class="cmd" title="Click to copy">traceroute -n IP</code></td><td>timestamped pings, the current path</td></tr></tbody></table></div></div>
+<p><a href="lab3.html">Back to the lab and your report</a></p>
+</main>
+<footer class="wrap"><p>Complementi di Reti (Advanced Computer Networks), Università di Torino, Dipartimento di Informatica. Announcements are on <a href="https://informatica.i-learn.unito.it/course/view.php?id=3604">Moodle</a>.</p></footer>
+<script src="../assets/site.js"></script>
+</body></html>
